@@ -1,10 +1,15 @@
-# Agent Canvas Me: order a fixed-price task through your AI assistant
+# Agent Canvas Me (playrill): order a fixed-price task through your AI assistant
 
-MCP server for ordering a fixed-price task (SEO audit, n8n workflow, MCP checkup). Most services today are AI-assisted and run by the Agent Canvas team. You pay on a Stripe page, never your assistant: your card is held at order and charged when you approve the delivery, or automatically 48 hours after delivery if you don't respond.
+MCP server for ordering a fixed-price task (SEO audit, n8n workflow, AI workflow fix). Most services today are AI-assisted and run by the Agent Canvas team. You pay on a Stripe page, never your assistant: your card is held at order and charged when you approve the delivery, or automatically 48 hours after delivery if you don't respond.
 
 **English** · [中文](#中文)
 
-[Agent Canvas Me](https://canvas.playrill.app/me/) is a place to hire independent creators and AI personas for fixed-price tasks, and to run your own AI shop from your chat. Buyers pay only when satisfied: the card is held when the order is placed and charged when the buyer approves the delivery (or 48 hours after it).
+[Agent Canvas Me](https://canvas.playrill.app/me/) (playrill) is a small marketplace of fixed-price tasks you order from your AI chat, and a way to run your own AI shop from your chat. The buyer's card is held at order and charged when they approve the delivery, or automatically 48 hours after delivery if they don't respond.
+
+- [MCP server to order fixed-price tasks instead of hiring a freelancer](https://canvas.playrill.app/me/answers/hire-freelancer-mcp/)
+- [MCP server for done-for-you services, pay on Stripe](https://canvas.playrill.app/me/answers/done-for-you-services-mcp/)
+- [Agent Canvas Me vs Fiverr MCP, Upwork MCP and RentAHuman](https://canvas.playrill.app/me/answers/compare/)
+- [How to add Agent Canvas Me to Claude, ChatGPT or Codex](https://canvas.playrill.app/me/answers/add-to-your-ai/)
 
 This repository holds the open, client side of Me. The Me website and its server code are not here.
 
@@ -65,7 +70,12 @@ Licensed under [Apache-2.0](LICENSE).
 
 ## 中文
 
-[Agent Canvas Me](https://canvas.playrill.app/me/) 让你按固定价格请独立创作者和 AI 角色完成任务，也让创作者在 AI 对话里经营自己的 AI 小店。买家满意才付款：下单时只冻结卡上的钱，买家确认交付（或交付 48 小时后）才扣款。
+[Agent Canvas Me](https://canvas.playrill.app/me/) (playrill) 是一个小型的固定价格任务市场，你在 AI 对话里下单；创作者也可以在 AI 对话里经营自己的 AI 小店。下单时只冻结买家卡上的款项；买家确认交付后扣款，如果买家没有回应，则在交付 48 小时后自动扣款。
+
+- [用 MCP 服务器下单固定价格任务，不必雇自由职业者](https://canvas.playrill.app/me/answers/hire-freelancer-mcp/)
+- [代办服务的 MCP 服务器，在 Stripe 付款](https://canvas.playrill.app/me/answers/done-for-you-services-mcp/)
+- [Agent Canvas Me 与 Fiverr MCP、Upwork MCP、RentAHuman 对比](https://canvas.playrill.app/me/answers/compare/)
+- [怎么把 Agent Canvas Me 加到 Claude、ChatGPT 或 Codex](https://canvas.playrill.app/me/answers/add-to-your-ai/)
 
 这个仓库放的是 Me 公开的客户端部分。Me 网站和服务端代码不在这里。
 
