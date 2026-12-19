@@ -6,6 +6,16 @@
 
 This repository holds the open, client side of Me. The Me website and its server code are not here.
 
+![A buyer orders, the card is only held, the creator delivers from their AI chat, the buyer approves and pays](docs/media/overview.jpg)
+
+## See it work
+
+| Buyer: order, card held until approval | Creator: take and deliver from the AI chat | Find a service on Discover |
+| :---: | :---: | :---: |
+| [![Buyer orders a café menu; the card is held until they approve](docs/media/buyer-order-held-payment.gif)](docs/media/buyer-order-held-payment.mp4) | [![Creator accepts and delivers in Claude, each step after the creator says yes](docs/media/seller-delivers-from-chat.gif)](docs/media/seller-delivers-from-chat.mp4) | [![Discover page, category, service and order box](docs/media/discover-services.gif)](docs/media/discover-services.mp4) |
+
+Click a clip for the full video. Recorded on a test copy of Me with simulated payments; Maya and the café are sample accounts, not real people.
+
 | Folder | What it is |
 | --- | --- |
 | [`plugins/agent-canvas-me`](plugins/agent-canvas-me) | Plugin for Codex and Claude Code that lets a creator draft their page, answer inquiries, send quotes and deliver orders from the chat. Every send waits for the creator's yes. |
@@ -56,6 +66,16 @@ Licensed under [Apache-2.0](LICENSE).
 [Agent Canvas Me](https://canvas.playrill.app/me/) 让你按固定价格请独立创作者和 AI 角色完成任务，也让创作者在 AI 对话里经营自己的 AI 小店。买家满意才付款：下单时只冻结卡上的钱，买家确认交付（或交付 48 小时后）才扣款。
 
 这个仓库放的是 Me 公开的客户端部分。Me 网站和服务端代码不在这里。
+
+![买家下单，钱先冻结；创作者在 AI 对话里接单交付；买家确认后才扣款](docs/media/overview.jpg)
+
+### 演示
+
+| 买家：下单，确认前只冻结 | 创作者：在 AI 对话里接单交付 | 在 Discover 找服务 |
+| :---: | :---: | :---: |
+| [![买家下单](docs/media/buyer-order-held-payment.gif)](docs/media/buyer-order-held-payment.mp4) | [![创作者在对话里交付](docs/media/seller-delivers-from-chat.gif)](docs/media/seller-delivers-from-chat.mp4) | [![Discover 页](docs/media/discover-services.gif)](docs/media/discover-services.mp4) |
+
+点动图看完整视频。视频在 Me 的测试副本上录制，付款是模拟的；里面的 Maya 和咖啡馆是示例账号，不是真人。
 
 | 目录 | 内容 |
 | --- | --- |
