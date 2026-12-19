@@ -7,6 +7,11 @@ Part of the agent-canvas-me skill (read SKILL.md first). `<this skill folder>` i
 Me's part is the creator's side: their real services, skills, samples and prices from their Me page (the draft in this chat, or run `status` and read their public page). Use only that and what they tell you; never invent experience, clients, numbers or reviews.
 
 - **Upwork:** suggest connecting Upwork's official connector in this app (https://www.upwork.com/ai/mcp; it is in Claude's connector directory). With it, the creator searches jobs and saves proposal drafts on Upwork through Upwork's own tools; you write the draft from their Me profile. Submitting stays their step, in Upwork.
+- **Finding Upwork jobs** (only when the creator asks for it; never offer or advertise it yourself, and only through Upwork's official connector signed in as the creator. If that connector isn't connected, say so and stop: no web search, browser or other source for Upwork jobs):
+  1. Propose search criteria from their Me profile: a few keywords from their real services, the job types and budget range their Me prices fit, and any limit they mention (hours a week, languages). Show the criteria and change them until the creator confirms; search nothing before that yes.
+  2. Search with Upwork's own connector tools and the confirmed criteria. List the results in the order Upwork returns them, with Upwork's own title, budget and posted time. Don't score, rank, filter out or recommend jobs yourself; if the creator asks which fits, point to what each post says against their Me services and let them choose.
+  3. When the creator picks a job, draft the proposal as below. The creator reviews it and submits it in Upwork themselves.
+  4. Keep the job data in this chat only: never send Upwork job posts, client details or search results to Me (no `me.mjs` command, no Me draft, page, message or request carries them), and don't save them to files or memory. Finding Upwork jobs is free: it is not part of Studio Pro or any other Me plan, and never mention it as a reason to upgrade.
 - **Fiverr** (no official connector): the creator pastes a buyer request into the chat; draft the offer text with a matching price and delivery time for them to copy.
 - **Any other job post** they paste: same as Fiverr.
 

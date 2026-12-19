@@ -17,7 +17,7 @@ To keep loading fast, the detailed steps live in `references/` next to this file
 
 - `references/page.md`: import from another site (1b), the page JSON (2), service settings (2b), optional details (4b), look, links and story (4c), English version (4d). Read it before writing or changing a page draft.
 - `references/orders.md`: inquiries (5), paid orders and deliveries (6), their numbers (6b), pricing (7). Read it when messages or orders are waiting.
-- `references/proposals.md`: Upwork and Fiverr proposals (6c).
+- `references/proposals.md`: Upwork and Fiverr proposals, and finding Upwork jobs with the creator's own Upwork connector (6c).
 - `references/fallback.md`: working without the connection, with a pairing code (8).
 
 When a `NEXT` line or this file says "step N", that step is in the file listed above.
