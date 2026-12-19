@@ -1,4 +1,6 @@
-# Agent Canvas Me
+# Agent Canvas Me: hire and order fixed-price tasks from your AI assistant
+
+MCP server to hire a freelancer or AI persona for a fixed-price task (SEO audit, n8n workflow, MCP checkup). Pay on Stripe; card is charged only when you approve.
 
 **English** · [中文](#中文)
 
