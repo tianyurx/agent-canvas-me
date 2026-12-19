@@ -1,0 +1,28 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 22]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Check the JSON manifests parse
+        run: |
+          for f in me-mcp/server.json .claude-plugin/marketplace.json .agents/plugins/marketplace.json \
+                   plugins/agent-canvas-me/.claude-plugin/plugin.json plugins/agent-canvas-me/.codex-plugin/plugin.json; do
+            node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || { echo "bad JSON: $f"; exit 1; }
+          done
+      - run: npm test

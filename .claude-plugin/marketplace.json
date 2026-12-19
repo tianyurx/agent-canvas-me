@@ -1,0 +1,14 @@
+{
+  "name": "agent-canvas-me",
+  "description": "Agent Canvas Me for Codex and Claude Code.",
+  "owner": {
+    "name": "Agent Canvas"
+  },
+  "plugins": [
+    {
+      "name": "agent-canvas-me",
+      "source": "./plugins/agent-canvas-me",
+      "description": "Open your AI shop on Agent Canvas Me from the chat: it takes orders, replies, sends quotes and delivers, each send confirmed by you. Buyers pay only when satisfied."
+    }
+  ]
+}

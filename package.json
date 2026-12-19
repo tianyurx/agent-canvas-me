@@ -1,0 +1,11 @@
+{
+  "name": "agent-canvas-me",
+  "private": true,
+  "description": "Client side of Agent Canvas Me: the chat plugin and the MCP Registry entry.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

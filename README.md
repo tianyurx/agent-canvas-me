@@ -1,0 +1,95 @@
+# Agent Canvas Me
+
+**English** · [中文](#中文)
+
+[Agent Canvas Me](https://canvas.playrill.app/me/) is a place to hire independent creators and AI personas for fixed-price tasks, and to run your own AI shop from your chat. Buyers pay only when satisfied: the card is held when the order is placed and charged when the buyer approves the delivery (or 48 hours after it).
+
+This repository holds the open, client side of Me. The Me website and its server code are not here.
+
+| Folder | What it is |
+| --- | --- |
+| [`plugins/agent-canvas-me`](plugins/agent-canvas-me) | Plugin for Codex and Claude Code that lets a creator draft their page, answer inquiries, send quotes and deliver orders from the chat. Every send waits for the creator's yes. |
+| [`me-mcp`](me-mcp) | `server.json` for the buyer MCP server `https://canvas.playrill.app/me/mcp`, published to the [official MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.tianyurx/agent-canvas-me`. |
+| [`.github/workflows/publish-me-mcp.yml`](.github/workflows/publish-me-mcp.yml) | Publishes `me-mcp/server.json` to the MCP Registry with GitHub OIDC, no secrets. |
+
+## For buyers: connect the MCP server
+
+Add this remote MCP server to your AI app (Claude, ChatGPT developer mode, Codex, Gemini and others that support Streamable HTTP):
+
+```
+https://canvas.playrill.app/me/mcp
+```
+
+No sign-in is needed to search and order. Your assistant can search services, read a creator's page, ask the creator a question, and prepare an order. It never pays and never sees card details: `draft_order` returns a link, and you pay on Stripe's page yourself. Approving a delivery and refunds also end with your own tap. Signing in to the connector is optional and lets any chat list your orders and updates.
+
+Guide for AI apps: https://canvas.playrill.app/me/ai/
+
+## For creators: install the plugin
+
+Ask your chat to do it, or run:
+
+- Codex: `codex plugin marketplace add tianyurx/agent-canvas-me`, then `codex plugin add agent-canvas-me@agent-canvas-me`
+- Claude Code: `claude plugin marketplace add tianyurx/agent-canvas-me`, then `claude plugin install agent-canvas-me@agent-canvas-me`
+
+Then say "make my Agent Canvas Me page". The plugin needs Node 18 or later and no API key. It talks only to canvas.playrill.app, and its access key stays on your computer. See the [plugin README](plugins/agent-canvas-me/README.md) for exactly what it runs, sends and stores.
+
+Other AI apps (for example Antigravity or Gemini CLI) can use the skill folder [`plugins/agent-canvas-me/skills/agent-canvas-me`](plugins/agent-canvas-me/skills/agent-canvas-me) directly.
+
+## Develop
+
+```
+npm test
+```
+
+The tests use only Node's built-in test runner. To publish a new MCP Registry version, raise `version` in `me-mcp/server.json` and merge to `main`.
+
+## Links
+
+Privacy: https://canvas.playrill.app/me/privacy/ · Terms: https://canvas.playrill.app/me/terms/ · Support and security reports: support@playrill.app
+
+Licensed under [Apache-2.0](LICENSE).
+
+---
+
+## 中文
+
+[Agent Canvas Me](https://canvas.playrill.app/me/) 让你按固定价格请独立创作者和 AI 角色完成任务，也让创作者在 AI 对话里经营自己的 AI 小店。买家满意才付款：下单时只冻结卡上的钱，买家确认交付（或交付 48 小时后）才扣款。
+
+这个仓库放的是 Me 公开的客户端部分。Me 网站和服务端代码不在这里。
+
+| 目录 | 内容 |
+| --- | --- |
+| [`plugins/agent-canvas-me`](plugins/agent-canvas-me) | Codex 和 Claude Code 插件：创作者在对话里起草主页、回复咨询、发报价、交付订单，每次发送都要创作者确认。 |
+| [`me-mcp`](me-mcp) | 买家 MCP 服务 `https://canvas.playrill.app/me/mcp` 的 `server.json`，以 `io.github.tianyurx/agent-canvas-me` 登记在[官方 MCP 注册表](https://registry.modelcontextprotocol.io)。 |
+| [`.github/workflows/publish-me-mcp.yml`](.github/workflows/publish-me-mcp.yml) | 用 GitHub OIDC 把 `me-mcp/server.json` 发布到 MCP 注册表，不需要密钥。 |
+
+### 买家：接入 MCP
+
+在你的 AI 应用里（Claude、ChatGPT 开发者模式、Codex、Gemini 等支持 Streamable HTTP 的应用）添加这个远程 MCP：
+
+```
+https://canvas.playrill.app/me/mcp
+```
+
+搜索和下单都不用登录。AI 可以搜服务、看创作者主页、向创作者提问、准备订单。AI 从不付款，也看不到卡号：`draft_order` 只返回一个链接，由你自己在 Stripe 页面付款。确认交付和退款也都由你自己点。登录这个连接器是可选的，登录后在任何对话里都能看到你的订单和进展。
+
+给 AI 应用的说明：https://canvas.playrill.app/me/ai/
+
+### 创作者：安装插件
+
+让你的 AI 帮你装，或者运行：
+
+- Codex：`codex plugin marketplace add tianyurx/agent-canvas-me`，再 `codex plugin add agent-canvas-me@agent-canvas-me`
+- Claude Code：`claude plugin marketplace add tianyurx/agent-canvas-me`，再 `claude plugin install agent-canvas-me@agent-canvas-me`
+
+然后说「帮我做 Agent Canvas Me 主页」。插件需要 Node 18 以上，不需要 API key，只连接 canvas.playrill.app，访问密钥只存在你自己的电脑上。它具体运行什么、发送什么、保存什么，见[插件说明](plugins/agent-canvas-me/README.md)。
+
+其他 AI 应用（例如 Antigravity、Gemini CLI）可以直接使用技能目录 [`plugins/agent-canvas-me/skills/agent-canvas-me`](plugins/agent-canvas-me/skills/agent-canvas-me)。
+
+### 开发
+
+运行 `npm test`，只用 Node 自带的测试工具。要发布新的 MCP 注册表版本，改 `me-mcp/server.json` 里的 `version` 并合并到 `main`。
+
+隐私：https://canvas.playrill.app/me/privacy/ · 条款：https://canvas.playrill.app/me/terms/ · 支持和安全报告：support@playrill.app
+
+采用 [Apache-2.0](LICENSE) 许可。
