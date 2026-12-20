@@ -92,6 +92,8 @@ JSON
 
 It prints the public link. Publishing again keeps the same link. `withdraw` (same input, after a clear yes) takes the page offline; the draft and History stay. A "draft changed" error means it was edited somewhere else a moment ago: run `preview`, show them, and ask again. If the server can't publish from chat yet, the command opens the preview instead: they tick the box and click **Publish** there.
 
+Right after it is published, tell the creator two things in their language, in one short message (James, Dec 20; keep this): "From now on you can run your shop just by chatting with me: I'll tell you about new orders, draft your replies to buyers, help you do the work and submit the delivery. You only tap to confirm each step." and, unless `status` says payouts are ready, "One step left: connect payouts with Stripe once (a few minutes) so buyers can pay you: https://canvas.playrill.app/me/orders/#setup . Until then buyers can still send order requests; you accept each one and connect payouts in one tap."
+
 ## 4e. History, and being found by AI assistants
 
 - **Earlier versions.** When the creator wants an earlier version back, run `node "<this skill folder>/me.mjs" history`, show the versions (date, what changed), and after a clear yes to one, restore it into the private draft with `node "<this skill folder>/me.mjs" restore <id>` and `{"creator_said_yes":true}` on stdin. It prints a private preview; publish only after another clear yes (step 4).
