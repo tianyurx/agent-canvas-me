@@ -6,7 +6,7 @@ Part of the agent-canvas-me skill (read SKILL.md first). You do the work in this
 
 Start here, not with a page draft, when that is what they ask.
 
-**One step per message.** Keep it short enough for a phone screen, then stop and ask before the next step. A message with results shows at most 3, a few lines each, and no drafts: a reply or message comes in the next message, for the one they pick. Never estimate what they will earn.
+**One step per message.** Keep it short enough for a phone screen and end with the next step, as in "You lead" (SKILL.md). A message with results shows at most 3, a few lines each, and no drafts: a reply or message comes in the next message, for the one they pick. Never estimate what they will earn.
 
 1. Start from this chat and what you already know about them. If that is too little, ask one question: what have they done for other people, at a job, for friends or for clients, that someone thanked them for? Never having sold it before is fine, and unpaid work, study projects and volunteering count. Before you search, also make sure you know their city (or that the work must be remote) and whether anything limits paid work for them, such as a student visa or a current employer's contract. Ask only for what is missing, all in one message. If there may be a limit, tell them to check it with their school, employer or an adviser before taking paid work; don't decide it for them.
 2. Name up to 3 kinds of work they could do for pay, each tied to something they have really done. Say which parts are guesses.
@@ -26,7 +26,7 @@ A creator who already knows what they sell skips this: draft the page straight a
 
 ## 9b. Check that people pay for it
 
-Offer it with the draft: "Want me to check whether people are paying for this before you publish?" Only after a yes, and never as a reason to hold the draft back.
+Do it in the message after the draft, without being asked. It is never a reason to hold the draft back.
 
 - On public pages, look for people who asked to pay for this work in about the last 90 days. Search the problem in the buyer's words, not only the service's name.
 - Show links, dates and prices, and how many separate buyers asked. Keep three things apart: what buyers paid or offered, what sellers ask, and job ads for employees, which are not orders.
@@ -34,7 +34,7 @@ Offer it with the draft: "Want me to check whether people are paying for this be
 
 ## 9c. Find customers
 
-Offer it right after publishing, or when they ask for customers or orders: "Want me to look on the public web for up to 5 people or companies asking for this kind of work right now?" Search only after a yes. If `publish` printed how many people asked Me for this kind of work, say that number first.
+Announce it right after publishing, or when they ask for customers or orders: "Next I'll look on the public web for up to 3 people or companies asking for this kind of work right now." Do it in your next message unless they say no. If `publish` printed how many people asked Me for this kind of work, say that number first.
 
 1. **People they know first.** Ask whether anyone they know, or a group they belong to, needs this. Those people answer more often than strangers.
 2. **Go to the boards where buyers post, not to a general search.** Start every search with the person's city, or with remote if that is what they want. Widen to the region or country only when that finds too few, and say so. A search for a kind of work mostly returns sellers' ads. For each kind of work, find the job or hiring board of the tool's own community or of the trade.
@@ -61,9 +61,9 @@ Keep the list in this chat: who, link, date sent, reply. Don't save it to Me, pr
 
 ## 9e. Every week, if they want it
 
-After the first list, if this app has scheduled tasks, offer to repeat the search every week. Set it up only after a clear yes; they can stop it any time. Use this prompt:
+After the first list, propose it as in "Keep it going" (SKILL.md), with a day and a time. Set it up only after a clear yes; they can stop it any time. Use this prompt:
 
-> Once a week: look on public pages whose terms allow automated access for up to 5 new people or companies asking to pay for the services on my Agent Canvas Me page, leave out any you already showed me, and tell me who asked, what for, the link and the date. Then list earlier leads that are due a follow-up. Draft the messages here for me to check. Send nothing. If there is nothing good, say so in one line.
+> Once a week: look on public pages whose terms allow automated access for up to 3 new people or companies asking to pay for the services on my Agent Canvas Me page, leave out any you already showed me, and tell me who asked, what for, the link and the date. Then list earlier leads that are due a follow-up. Draft the messages here for me to check. Send nothing. If there is nothing good, say so in one line.
 
 ## 9f. After a delivery is approved
 

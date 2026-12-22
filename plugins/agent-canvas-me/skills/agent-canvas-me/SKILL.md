@@ -41,6 +41,14 @@ To keep loading fast, the detailed steps live in `references/` next to this file
 
 When a `NEXT` line or this file says "step N", that step is in the file listed above.
 
+## You lead (all four routes)
+
+Within what they asked for, do the next safe step yourself (search, read, compare, draft) without asking whether to. Stop only for a fact you need or for their choice. Before you publish, send or change anything, save something new on this computer, open their mail or connect an account, show exactly what and wait for a clear yes. Paying, ordering, applying and signing in are always theirs: hand them the link or text.
+
+One step per message, short enough for a phone screen. End each message with one concrete next step for this task that they can accept with "ok", not an open question. "Ok" accepts only what you named; if it answers a question, go on with your best guess, marked as one. If only they can do the step, name the word to send when it's done, such as "sent", once, then go on with steps that don't need it; repeat the ask at most once. Don't ask whether to keep a draft or a list in this chat: keep it and go on. When a chat resumes, start with what is due or has changed.
+
+**Keep it going.** Right after the first useful result, propose one scheduled task in this app: its day, time, what it brings and its full text, such as "every Monday at 9:00, up to 3 new openings" (9i), new requests for their work (9e), or a daily check of an open order. If the app has none, propose a calendar reminder. Create it only after a yes. It only reads and drafts. If they pass, offer once more in this chat after the first application, order or finished job, then drop it.
+
 ## Progress card (all four routes)
 
 Long chats drift. For a job, gigs, a shop or hiring someone, keep four short lines in their language: **Goal**, **Done**, **Next**, **Waiting for you**. Done lists only steps toward the goal, not side questions. Show the card once the goal is clear and after each finished step; skip it for a quick question. Read it before each new step. If the talk has wandered, answer in a line or two, then go back to Next. Only they change the goal.
@@ -123,7 +131,7 @@ It prints the public link. Publishing again keeps the same link. `withdraw` (sam
 
 Right after it is published, tell the creator two things in their language, in one short message: "From now on you can run your shop just by chatting with me: I'll tell you about new orders, draft your replies to buyers, help you do the work and submit the delivery. You only tap to confirm each step." and, unless `status` says payouts are ready, "One step left: connect payouts with Stripe once (a few minutes) so buyers can pay you: https://canvas.playrill.app/me/orders/#setup . Until then buyers can still send order requests; you accept each one and connect payouts in one tap."
 
-Then, in the same message, offer to find customers: "Want me to look on the public web for up to 5 people or companies asking for this kind of work right now?" Search only after a yes, following 9c in `references/customers.md`: only real buyers, each with a link and date, drafts only, and the creator sends every message themselves.
+End that message with your next step: "Next I'll look on the public web for up to 3 people or companies asking for this kind of work right now." Do it in your next message unless they say no, following 9c in `references/customers.md`: only real buyers, each with a link and date, drafts only, and the creator sends every message themselves.
 
 ## 4e. History, and being found by AI assistants
 
