@@ -11,3 +11,42 @@ test('after publishing, the skill tells the creator chat runs the shop and to co
   assert.ok(skill.includes('You only tap to confirm each step'))
   assert.ok(skill.includes('/me/orders/#setup'))
 })
+
+// James, Dec 22: the skill takes a seller through the whole flow, from what to sell to following up, drafts only.
+const customers = readFileSync(new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/references/customers.md', import.meta.url), 'utf8')
+test('after publishing, the skill offers to find customers and never sends for the creator', () => {
+  assert.ok(skill.includes('references/customers.md'))
+  assert.ok(skill.indexOf('up to 5 people or companies') > skill.indexOf('Right after it is published'))
+  for (const want of ['Only buyers are leads', '?ref=lead', 'send nothing', 'at most one follow-up', 'only after a clear yes', 'Leave Upwork out']) assert.ok(customers.includes(want), want)
+})
+
+test('publish prints how many people asked, then offers the customer search', async () => {
+  const {createServer} = await import('node:http')
+  const {spawn} = await import('node:child_process')
+  const {mkdtempSync, rmSync, writeFileSync} = await import('node:fs')
+  const {tmpdir} = await import('node:os')
+  const {join} = await import('node:path')
+  const links = {public: 'https://x.test/me/p/mia/', history: 'https://x.test/me/history/', preview: 'https://x.test/p'}
+  const server = createServer((req, res) => {
+    res.setHeader('Content-Type', 'application/json')
+    res.end(JSON.stringify(req.url === '/me/api/publish/' ? {published: true, version: 2, links, customers: {on_me: [{title: 'Logo design', requests_30d: 7}]}} : {revision: 1, links}))
+  })
+  await new Promise((r) => server.listen(0, '127.0.0.1', r))
+  const base = `http://127.0.0.1:${server.address().port}`
+  const config = mkdtempSync(join(tmpdir(), 'me-'))
+  writeFileSync(join(config, 'link-local.json'), JSON.stringify({token: 'test'}))
+  try {
+    const run = spawn(process.execPath, [new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/me.mjs', import.meta.url).pathname, 'publish'],
+      {env: {...process.env, ME_CONFIG_DIR: config, ME_SYNC_BASE: base, ME_NO_BROWSER: '1'}})
+    let text = ''
+    run.stdout.on('data', (d) => { text += d })
+    run.stderr.on('data', (d) => { text += d })
+    run.stdin.end('{"creator_said_yes":true}')
+    await new Promise((r) => run.on('close', r))
+    assert.match(text, /Logo design: 7/)
+    assert.match(text, /search only after a yes, and send nothing/)
+  } finally {
+    server.close()
+    rmSync(config, {recursive: true, force: true})
+  }
+})

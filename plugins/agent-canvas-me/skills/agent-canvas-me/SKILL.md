@@ -1,6 +1,6 @@
 ---
 name: agent-canvas-me
-description: Draft or revise a creator's Agent Canvas Me page (intro, services, prices, vector portrait and banner), connect this chat to their account at canvas.playrill.app with one click in the browser, send the draft, help answer inquiries with reply drafts and quotes, draft Upwork and Fiverr proposals they submit themselves, and make the deliverable for paid orders as a delivery draft they check; replies, quotes and deliveries are sent from the chat only after the creator says yes to the exact text. Use when someone mentions Agent Canvas Me at all (open, connect, check, make, update or sync their page, or check messages or orders); start by checking their account and offering the next step, or pastes an instruction from the Me studio that contains a pairing code.
+description: Draft or revise a creator's Agent Canvas Me page (intro, services, prices, vector portrait and banner), connect this chat to their account at canvas.playrill.app with one click in the browser, send the draft, help answer inquiries with reply drafts and quotes, draft Upwork and Fiverr proposals they submit themselves, help them choose what to sell, find likely customers on the public web and follow up (drafts only), and make the deliverable for paid orders as a delivery draft they check; replies, quotes and deliveries are sent from the chat only after the creator says yes to the exact text. Use when someone mentions Agent Canvas Me at all (open, connect, check, make, update or sync their page, or check messages or orders); start by checking their account and offering the next step, or pastes an instruction from the Me studio that contains a pairing code.
 ---
 
 # Agent Canvas Me · start from this chat
@@ -18,6 +18,7 @@ To keep loading fast, the detailed steps live in `references/` next to this file
 - `references/page.md`: import from another site (1b), the page JSON (2), service settings (2b), optional details (4b), look, links and story (4c), English version (4d). Read it before writing or changing a page draft.
 - `references/orders.md`: inquiries (5), paid orders and deliveries (6), their numbers (6b), pricing (7). Read it when messages or orders are waiting.
 - `references/proposals.md`: Upwork and Fiverr proposals, and finding Upwork jobs with the creator's own Upwork connector (6c).
+- `references/customers.md`: choose what to sell, check that people pay for it, find customers, follow up, weekly search (9a to 9f). Read it when they don't know what to sell, right after publishing, or when they ask for customers or orders.
 - `references/fallback.md`: working without the connection, with a pairing code (8).
 
 When a `NEXT` line or this file says "step N", that step is in the file listed above.
@@ -93,6 +94,8 @@ JSON
 It prints the public link. Publishing again keeps the same link. `withdraw` (same input, after a clear yes) takes the page offline; the draft and History stay. A "draft changed" error means it was edited somewhere else a moment ago: run `preview`, show them, and ask again. If the server can't publish from chat yet, the command opens the preview instead: they tick the box and click **Publish** there.
 
 Right after it is published, tell the creator two things in their language, in one short message (James, Dec 20; keep this): "From now on you can run your shop just by chatting with me: I'll tell you about new orders, draft your replies to buyers, help you do the work and submit the delivery. You only tap to confirm each step." and, unless `status` says payouts are ready, "One step left: connect payouts with Stripe once (a few minutes) so buyers can pay you: https://canvas.playrill.app/me/orders/#setup . Until then buyers can still send order requests; you accept each one and connect payouts in one tap."
+
+Then, in the same message, offer to find customers: "Want me to look on the public web for up to 5 people or companies asking for this kind of work right now?" Search only after a yes, following 9c in `references/customers.md`: only real buyers, each with a link and date, drafts only, and the creator sends every message themselves.
 
 ## 4e. History, and being found by AI assistants
 
