@@ -87,6 +87,6 @@ test('only posts that were read and are still open are shown, local first, gigs 
 // User trial, Dec 22: ChatGPT listed postings it had not opened and answered with 8 sections at once.
 test('job and gig steps go one at a time and show only postings that were read', () => {
   const jobs = readFileSync(new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/references/jobs.md', import.meta.url), 'utf8')
-  for (const text of [jobs, customers]) assert.ok(text.includes('**One step per message.**') && text.includes('Never estimate what they will earn'))
+  for (const text of [jobs, customers]) assert.ok(text.includes('**One step per message.**') && text.includes('Never estimate what they will earn') && text.includes('at most 3, a few lines each, and no drafts'))
   assert.ok(jobs.includes('3. **Openings.** Open every posting before you show it') && jobs.includes('is only a candidate'))
 })
