@@ -58,6 +58,6 @@ test('someone who asks what work they can do gets work first, then a page', () =
 })
 
 // Fable's test, Dec 22: plain searches found only sellers' ads, and list dates were last replies.
-test('leads come from boards where buyers post, each one opened and checked', () => {
-  for (const want of ['Go to the boards where buyers post', 'Open every post before you show it', 'original post date', 'limits paid work for them', 'older saved copy', 'say where you looked', 'never goes through Me is still a good result']) assert.ok(customers.includes(want), want)
+test('leads come from boards where buyers post, each one checked, and closed-to-AI boards handed over', () => {
+  for (const want of ['Go to the boards where buyers post', 'Check every post before you show it', "Hand over, don't open", "don't open it or its posts", 'original post date', 'limits paid work for them', 'older saved copy', 'say where you looked', 'never goes through Me is still a good result']) assert.ok(customers.includes(want), want)
 })
