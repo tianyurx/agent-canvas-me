@@ -16,7 +16,7 @@ test('after publishing, the skill tells the creator chat runs the shop and to co
 const customers = readFileSync(new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/references/customers.md', import.meta.url), 'utf8')
 test('after publishing, the skill offers to find customers and never sends for the creator', () => {
   assert.ok(skill.includes('references/customers.md'))
-  assert.ok(skill.indexOf('up to 5 people or companies') > skill.indexOf('Right after it is published'))
+  assert.ok(skill.indexOf('up to 3 people or companies') > skill.indexOf('Right after it is published'))
   for (const want of ['Only buyers are leads', '?ref=lead', 'send nothing', 'at most one follow-up', 'only after a clear yes', 'Leave Upwork out']) assert.ok(customers.includes(want), want)
 })
 
@@ -132,4 +132,9 @@ test('each finished job ends with a short review that changes nothing by itself'
   const clients = readFileSync(new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/references/clients.md', import.meta.url), 'utf8')
   for (const want of ['## 10d.', '**Went well**', '**Change one thing**', '**Not known.**', 'Call it a first guess', 'Never invent feedback', 'only after that yes']) assert.ok(clients.includes(want), want)
   assert.ok(customers.includes('10d in `clients.md`') && skill.includes('(10d)'))
+})
+
+test('the AI leads, and an "ok" never pays, orders, applies or sends', () => {
+  for (const text of ['## You lead (all four routes)', 'without asking whether to', 'wait for a clear yes', 'are always theirs',
+    '"Ok" accepts only what you named', 'propose one scheduled task', 'Create it only after a yes', 'offer once more']) assert.ok(skill.includes(text), text)
 })
