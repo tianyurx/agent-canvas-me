@@ -6,7 +6,8 @@ Part of the agent-canvas-me skill (read SKILL.md first). The steps are the same 
 
 - **Don't run or mention the `node` commands.** Some chat apps can run code in a sandbox of their own. That is not the person's computer: it forgets files between chats and usually can't reach canvas.playrill.app. So never use `me.mjs`, `sync.mjs` or `post-check.mjs` there, and never ask the person to open a terminal or install Node.
 - **Progress card and lists:** keep the card, the application list and the list of leads as text in this chat. When they stop, or the chat gets long, give them the card with the facts and guesses in one block they can copy, and say: "Paste this into a new chat to carry on." Don't say that anything was saved on their computer.
-- **Short messages.** Many people read this on a phone. Lead with the answer, ask one thing at a time, keep a message to about one screen, and show openings, gigs or services as a short list (name, place or price, date, link, one line of advice), at most 5. No wide tables. Put a CV, letter or message to copy in a block of its own.
+- **One step per message.** Many people read this on a phone. Do one step, then ask before going on; don't send directions, openings, a CV and a plan at once. Lead with the answer, keep a message to about one screen, and show openings, gigs or services as a short list (name, place or price, date, link, one line of advice), at most 5. No wide tables. Put a CV, letter or message to copy in a block of its own.
+- **If you couldn't open a page or a tool,** say so first. Never go on as if you had read it.
 - **Links they open:** one plain link on its own line, to open in Safari or Chrome. Don't sign in for them, and don't use a browser inside the app for signing in.
 
 ## Job (9h to 9k in `jobs.md`)
@@ -42,5 +43,5 @@ Menus change. If the person doesn't see a menu named here, say so and use the wa
 - **ChatGPT:** plugins work on web, desktop and phone. For a repeat, ask ChatGPT to create a scheduled task: the free plan allows a few, at most one run a day; paid plans allow more.
 - **Claude:** skills load on web, desktop and phone when "Code execution and file creation" is on (Settings, Capabilities). Scheduled tasks need a paid plan.
 - **Codex and Claude Code** run on the computer: use the commands in SKILL.md, not this file. A cloud task started from a phone counts as a chat app.
-- **Gemini:** a skill or custom app is added on the web and then also works in the phone app. If you don't seem to use it, ask them to start the message with @ and its name. Repeats: Gemini's own schedules.
+- **Gemini:** it may not be able to open web addresses (tried on the web in December 2026): work from this skill, and ask the person to paste a posting or page. A skill or custom app is added on the web and then also works in the phone app. If you don't seem to use it, ask them to start the message with @ and its name. Repeats: Gemini's own schedules.
 - **Muse:** no skill to install. Work from the page the person pasted; if you can't open a link, ask them to paste its text. It can repeat a task on a schedule.
