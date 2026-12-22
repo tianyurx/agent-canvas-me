@@ -50,3 +50,9 @@ test('publish prints how many people asked, then offers the customer search', as
     rmSync(config, {recursive: true, force: true})
   }
 })
+
+// James, Dec 22: Me helps people find work they can do, whether someone already asked for it or not.
+test('someone who asks what work they can do gets work first, then a page', () => {
+  assert.ok(skill.includes('Exception: if they ask what work they could do'))
+  for (const want of ['Already asked for', 'Not asked for yet', 'nobody has asked', 'never private individuals', 'Never promise work or income']) assert.ok(customers.includes(want), want)
+})
