@@ -1,6 +1,6 @@
 ---
 name: agent-canvas-me
-description: Draft or revise a creator's Agent Canvas Me page (intro, services, prices, vector portrait and banner), connect this chat to their account at canvas.playrill.app with one click in the browser, send the draft, help answer inquiries with reply drafts and quotes, draft Upwork and Fiverr proposals they submit themselves, find work they can do, help them choose what to sell, find likely customers on the public web and follow up (drafts only), and make the deliverable for paid orders as a delivery draft they check; replies, quotes and deliveries are sent from the chat only after the creator says yes to the exact text. Use when someone mentions Agent Canvas Me at all (open, connect, check, make, update or sync their page, or check messages or orders); start by checking their account and offering the next step, or pastes an instruction from the Me studio that contains a pairing code.
+description: Draft or revise a creator's Agent Canvas Me page (intro, services, prices, vector portrait and banner), connect this chat to their account at canvas.playrill.app with one click in the browser, send the draft, help answer inquiries with reply drafts and quotes, draft Upwork and Fiverr proposals they submit themselves, find work they can do, help with a job search (direction, openings, CV, practice interview, tracking), help them choose what to sell, find likely customers on the public web and follow up (drafts only), and make the deliverable for paid orders as a delivery draft they check; replies, quotes and deliveries are sent from the chat only after the creator says yes to the exact text. Use when someone mentions Agent Canvas Me at all (open, connect, check, make, update or sync their page, or check messages or orders); start by checking their account and offering the next step, or pastes an instruction from the Me studio that contains a pairing code.
 ---
 
 # Agent Canvas Me · start from this chat
@@ -19,6 +19,7 @@ To keep loading fast, the detailed steps live in `references/` next to this file
 - `references/orders.md`: inquiries (5), paid orders and deliveries (6), their numbers (6b), pricing (7). Read it when messages or orders are waiting.
 - `references/proposals.md`: Upwork and Fiverr proposals, and finding Upwork jobs with the creator's own Upwork connector (6c).
 - `references/customers.md`: choose what to sell, check that people pay for it, find customers, follow up, weekly search, and "what work can I do?" (9a to 9g). Read it when they ask what work they could do, don't know what to sell, right after publishing, or when they ask for customers or orders.
+- `references/jobs.md`: finding a job as an employee: direction, openings, CV and letter, practice interview, keeping track (9h), weekly search and reminders (9i), employer replies (9j), pay and visa sponsorship (9k). Read it when they ask for a job, a CV, a cover letter or interview practice.
 - `references/clients.md`: write in the creator's own voice (10a), check a contract or job offer before they sign (10b), past customers who went quiet (10c). Read 10a before drafting outreach or a proposal.
 - `references/fallback.md`: working without the connection, with a pairing code (8).
 
@@ -33,7 +34,7 @@ When a `NEXT` line or this file says "step N", that step is in the file listed a
 
 ## 0. Connect and check where things stand (start here every time)
 
-Whenever this skill is used, first run `node "<this skill folder>/me.mjs" status`. If it is connected, it prints the account state and a `NEXT` line (so do `connect` and `open`). Always act on it and end your reply with that offer, in the creator's language, even when they only asked to open or check something. Never reply with just a link or a status summary: write a first draft of the page right away when there is none (step 1, reusing any draft already in this chat), start drafting deliveries when paid orders are waiting (step 6), offer to prepare replies when messages are waiting, or to publish a draft that is not live yet.
+For help with a job search (9h), skip this step: it needs no account. Otherwise, whenever this skill is used, first run `node "<this skill folder>/me.mjs" status`. If it is connected, it prints the account state and a `NEXT` line (so do `connect` and `open`). Always act on it and end your reply with that offer, in the creator's language, even when they only asked to open or check something. Never reply with just a link or a status summary: write a first draft of the page right away when there is none (step 1, reusing any draft already in this chat), start drafting deliveries when paid orders are waiting (step 6), offer to prepare replies when messages are waiting, or to publish a draft that is not live yet.
 
 If it says not connected, tell the creator a browser tab is about to open, then run:
 
@@ -53,7 +54,7 @@ Payouts are never set up on My page. Use the site's own names (My page, Orders, 
 
 ## 1. Write a first draft straight away (no questionnaire)
 
-Exception: if they ask what work they could do, or ask you to find them work, start with 9g in `references/customers.md` and write the draft once they pick one.
+Exception: if they ask what work they could do, or ask you to find them work, start with 9g in `references/customers.md` and write the draft once they pick one. If they want a job as an employee, follow 9h in `references/jobs.md` instead; no page draft unless they ask for one.
 
 Don't open with questions. Write a complete first draft right away from what you already know about the creator: this conversation, a page draft from an earlier chat, the profile or memory your app already gives you about them, and the work in the current project if there is one. Then show it and ask what to change. Questions come after the draft, never before.
 

@@ -57,6 +57,13 @@ test('someone who asks what work they can do gets work first, then a page', () =
   for (const want of ['Already asked for', 'Not asked for yet', 'nobody has asked', 'never private individuals', 'Never promise work or income']) assert.ok(customers.includes(want), want)
 })
 
+// James, Dec 22: the easy parts of career advice (direction, practice interview, tracking) are in the job steps.
+test('job help covers direction, openings, CV, practice interview and tracking, and stays honest', () => {
+  const jobs = readFileSync(new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/references/jobs.md', import.meta.url), 'utf8')
+  assert.ok(skill.includes('references/jobs.md'))
+  for (const want of ['**Direction.**', 'Open every posting', '**Practice interview.**', 'one at a time', '**Keep track.**', 'career centre', 'Never promise a job', 'Never invent or stretch experience', 'apply themselves', 'needs a page or an account', 'Or skip the questions', 'until they confirm it', 'Reactive Resume', 'Simplify Copilot', 'voice mode', 'Me earns nothing', 'forbids bots', 'after they say yes', 'jobs.mjs', '## 9i. Every week', 'only after a clear yes', 'Send and submit nothing']) assert.ok(jobs.includes(want), want)
+})
+
 // Fable's test, Dec 22: plain searches found only sellers' ads, and list dates were last replies.
 test('leads come from boards where buyers post, each one checked, and closed-to-AI boards handed over', () => {
   for (const want of ['Go to the boards where buyers post', 'Check every post before you show it', "Hand over, don't open", "don't open it or its posts", 'original post date', 'limits paid work for them', 'older saved copy', 'say where you looked', 'never goes through Me is still a good result']) assert.ok(customers.includes(want), want)
