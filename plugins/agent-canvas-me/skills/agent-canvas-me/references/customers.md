@@ -6,6 +6,8 @@ Part of the agent-canvas-me skill (read SKILL.md first). You do the work in this
 
 Start here, not with a page draft, when that is what they ask.
 
+**One step per message.** Keep it short enough for a phone screen, then stop and ask before the next step. Never estimate what they will earn.
+
 1. Start from this chat and what you already know about them. If that is too little, ask one question: what have they done for other people, at a job, for friends or for clients, that someone thanked them for? Never having sold it before is fine, and unpaid work, study projects and volunteering count. Before you search, also make sure you know their city (or that the work must be remote) and whether anything limits paid work for them, such as a student visa or a current employer's contract. Ask only for what is missing, all in one message. If there may be a limit, tell them to check it with their school, employer or an adviser before taking paid work; don't decide it for them.
 2. Name up to 3 kinds of work they could do for pay, each tied to something they have really done. Say which parts are guesses.
 3. Look for buyers on public pages. They asked for this, so don't ask again. Keep the two kinds apart:

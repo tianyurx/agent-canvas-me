@@ -119,3 +119,10 @@ test('Claude gets the ordering connector; Codex keeps no connector, because ther
   assert.equal(JSON.parse(file('.codex-plugin/plugin.json')).mcpServers, './.codex-mcp.json')
   assert.deepEqual(JSON.parse(file('.codex-mcp.json')).mcpServers, {})
 })
+
+// User trial, Dec 22: ChatGPT listed postings it had not opened and answered with 8 sections at once.
+test('job and gig steps go one at a time and show only postings that were read', () => {
+  const jobs = readFileSync(new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/references/jobs.md', import.meta.url), 'utf8')
+  for (const text of [jobs, customers]) assert.ok(text.includes('**One step per message.**') && text.includes('Never estimate what they will earn'))
+  assert.ok(jobs.includes('3. **Openings.** Open every posting before you show it') && jobs.includes('is only a candidate'))
+})
