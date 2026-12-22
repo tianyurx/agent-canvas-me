@@ -1,0 +1,11 @@
+{
+  "name": "agent-canvas-me-personas",
+  "version": "0.1.0",
+  "description": "Personas that lead you through something week by week in your own AI chat: fitness, study, languages, interviews, social posts, trips, daily order, tarot for reflection, an adventure story.",
+  "author": {
+    "name": "Agent Canvas"
+  },
+  "homepage": "https://canvas.playrill.app/me/",
+  "repository": "https://github.com/tianyurx/agent-canvas-me",
+  "license": "Apache-2.0"
+}

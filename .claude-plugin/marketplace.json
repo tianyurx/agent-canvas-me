@@ -9,6 +9,11 @@
       "name": "agent-canvas-me",
       "source": "./plugins/agent-canvas-me",
       "description": "Find a job or gigs, open your own small shop, or hire someone, from your AI chat. Drafts only until you say yes. Works in chat; also runs your Agent Canvas Me shop: inquiries, quotes, deliveries."
+    },
+    {
+      "name": "agent-canvas-me-personas",
+      "source": "./plugins/agent-canvas-me-personas",
+      "description": "Personas that lead you through something week by week in your own AI chat: fitness, study, languages, interviews, social posts, trips, daily order, tarot for reflection, an adventure story."
     }
   ]
 }
