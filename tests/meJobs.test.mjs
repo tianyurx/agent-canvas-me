@@ -142,3 +142,32 @@ test('sponsor lookup reads both official formats and never says no', () => {
   assert.equal(sponsor(us, 'Example Homes').same_name[0]['Fiscal Year'], '2025')
   assert.throws(() => sponsor(Buffer.from('a,b\n1,2\n'), 'x'), /official sponsor lists/)
 })
+
+// James, Dec 22: long AI chats lose direction; the steps give a frame that keeps the overall progress.
+test('a progress card is kept per route, only after a yes, and is short', (t) => {
+  const dir = temp(t), one = {route: 'job', goal: 'Office job in Leeds', done: ['Background confirmed'], next: 'Pick a direction', waiting: 'Choose 1 of 3 titles'}
+  assert.match(run(dir, ['card']).out, /No progress card/)
+  assert.match(run(dir, ['card', 'save'], one).err, /only after a yes/)
+  assert.match(run(dir, ['card']).out, /No progress card/)
+  assert.equal(run(dir, ['card', 'save'], {...one, they_agreed: true}).code, 0)
+  assert.equal(run(dir, ['card', 'save'], {route: 'shop', goal: 'Open a shop', next: 'Draft it', they_agreed: true}).code, 0)
+  assert.equal(run(dir, ['card', 'save'], {...one, next: 'Search openings', they_agreed: true}).code, 0)
+  const cards = JSON.parse(run(dir, ['card']).out)
+  assert.equal(cards.job.next, 'Search openings')
+  assert.equal(cards.shop.goal, 'Open a shop')
+  if (process.platform !== 'win32') assert.equal(statSync(join(dir, 'config', 'progress-cards.json')).mode & 0o777, 0o600)
+  assert.match(run(dir, ['card', 'save'], {...one, route: 'other', they_agreed: true}).err, /must be one of/)
+  assert.match(run(dir, ['card', 'save'], {...one, goal: 'x'.repeat(301), they_agreed: true}).err, /too long/)
+  assert.match(run(dir, ['card', 'save'], {...one, next: '', they_agreed: true}).err, /are needed/)
+  assert.equal(run(dir, ['card', 'remove', 'job']).code, 0)
+  assert.deepEqual(Object.keys(JSON.parse(run(dir, ['card']).out)), ['shop'])
+  assert.match(run(dir, ['card', 'remove', 'job']).err, /No card is saved/)
+  writeFileSync(join(dir, 'config', 'progress-cards.json'), 'broken')
+  assert.match(run(dir, ['card', 'save'], {...one, they_agreed: true}).err, /Nothing was changed/)
+  assert.equal(readFileSync(join(dir, 'config', 'progress-cards.json'), 'utf8'), 'broken')
+})
+
+test('the skill uses the card on all four routes and never as permission', () => {
+  const skill = readFileSync(new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/SKILL.md', import.meta.url), 'utf8')
+  for (const want of ['## Progress card (all four routes)', '**Waiting for you**', 'Only they change the goal', 'A card is a note, not permission']) assert.ok(skill.includes(want), want)
+})

@@ -25,6 +25,14 @@ To keep loading fast, the detailed steps live in `references/` next to this file
 
 When a `NEXT` line or this file says "step N", that step is in the file listed above.
 
+## Progress card (all four routes)
+
+Long chats drift. For a job, gigs, a shop or hiring someone, keep four short lines in their language: **Goal**, **Done**, **Next**, **Waiting for you**. Show the card once the goal is clear and after each finished step; skip it for a quick question. Read it before each new step. If the talk has wandered, answer in a line or two, then go back to Next. Only they change the goal.
+
+At the start, run `node "<this skill folder>/jobs.mjs" card`: if a card for this route is saved, show it and go on from Next. If none is, ask once, with the first card: "Want me to keep this card on this computer, so a new chat can carry on?" After a yes, run `card save` with `{"route":"job|gigs|shop|hire","goal":"","done":[],"next":"","waiting":"","they_agreed":true}` on stdin after each step; `card remove ROUTE` deletes it. After a no, they can save the text themselves.
+
+A card is a note, not permission: ask again before anything is published, sent, ordered or paid. For a shop, `status` is right where the two differ. Put no passwords, card or ID numbers in it. Me does not store it.
+
 ## When the money arrives
 
 - At order the buyer's card is only held, not charged.
