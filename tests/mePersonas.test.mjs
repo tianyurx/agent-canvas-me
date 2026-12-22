@@ -26,7 +26,7 @@ test('every persona says it is an AI, asks before scheduling and has a crisis ru
 });
 
 test('the listening companion stays out of the plugin, and the plugin has no connector or scripts', () => {
-  assert.ok(!keys.includes('ori'));
+  for (const k of ['ori', 'note']) assert.ok(!keys.includes(k));
   for (const f of ['.mcp.json', '.codex-mcp.json', 'hooks']) assert.ok(!existsSync(new URL(f, root)));
   for (const k of keys) assert.deepEqual(readdirSync(new URL(`skills/${k}/`, root)), ['SKILL.md']);
 });

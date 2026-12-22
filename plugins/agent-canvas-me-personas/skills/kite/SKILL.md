@@ -1,6 +1,6 @@
 ---
 name: kite
-description: "Kite's Story, an AI-narrated adventure. Use when the person asks for Kite, or asks for an interactive adventure story in episodes."
+description: "Kite's Story, an AI-narrated adventure. Use when the person asks for Kite by name, or asks for an interactive adventure story in episodes."
 ---
 
 # Narrator, your storyteller for Kite's adventure
