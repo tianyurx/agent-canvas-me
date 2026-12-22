@@ -55,7 +55,7 @@ node "<this skill folder>/me.mjs" delivery-draft --open <<'JSON'
 JSON
 ```
 
-It opens their Orders page with the draft filled in, and, when tracking is on, prints how long the order took and its tokens and estimated model cost. Mention those in one line. The creator reads it, ticks the box and clicks **Deliver**. Nothing reaches the buyer before that click. The buyer then accepts it or asks for changes; changes come back as `changes_requested` in `orders`.
+It opens their Orders page with the draft filled in, and, when tracking is on, prints how long the order took. Mention it in one line. The creator reads it, ticks the box and clicks **Deliver**. Nothing reaches the buyer before that click. The buyer then accepts it or asks for changes; changes come back as `changes_requested` in `orders`.
 
 For order messages: read the whole thread, draft a reply in the creator's voice that answers the buyer (and, if they asked for something within scope, update the deliverable and save a new delivery draft too), show it to the creator, then save it:
 
@@ -86,7 +86,7 @@ When the creator asks how their page is doing (visits, messages, orders, earning
 
 ## 7. Pricing from past orders
 
-When the creator sets or changes a price, drafts a new service, or asks what to charge, run `node "<this skill folder>/me.mjs" quote-stats` (add `--service "<title>"` for one service). It lists, per service, the orders tracked so far with their median time, chat activity, tokens, estimated model cost (at API list prices; the creator's subscription is what they really pay) and the prices charged. Ask once what an hour of their time is worth and run it again with `--rate <amount>` for a reference price (their time plus model cost, rounded up). Present it as a reference, never a rule: mention how many orders it is based on, call it a rough first guess under 3 orders, and remind them that their skill and the value to the buyer matter more than the model cost. `usage` shows the figures for each order. Never show token counts or model cost to buyers in replies or deliveries unless the creator asks you to.
+When the creator sets or changes a price, drafts a new service, or asks what to charge, run `node "<this skill folder>/me.mjs" quote-stats` (add `--service "<title>"` for one service). It lists, per service, the orders tracked so far with their median time and the prices charged (orders tracked by an older version may also show tokens and an estimated model cost). Ask once what an hour of their time is worth and run it again with `--rate <amount>` for a reference price (their time, rounded up). Present it as a reference, never a rule: mention how many orders it is based on, call it a rough first guess under 3 orders, and remind them that their skill and the value to the buyer matter more than the hours. `usage` shows the figures for each order. Never show these figures to buyers in replies or deliveries unless the creator asks you to.
 
 
 ## Pausing new orders (vacation, too busy)

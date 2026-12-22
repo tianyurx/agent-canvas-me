@@ -84,6 +84,42 @@ test('only posts that were read and are still open are shown, local first, gigs 
   for (const want of ['A full-time job is not a gig', "Start every search with the person's city", 'a feed or a database entry is not a check', 'never show that post as open or recommend it']) assert.ok(customers.includes(want), want)
 })
 
+// James, Dec 22: the four routes work in ChatGPT and Claude, tuned per platform, from one shared text.
+const dir = '../plugins/agent-canvas-me/'
+const file = (path) => readFileSync(new URL(dir + path, import.meta.url), 'utf8')
+const chat = file('skills/agent-canvas-me/references/chat-app.md'), hire = file('skills/agent-canvas-me/references/hire.md')
+
+test('all four routes start from the skill, also in a chat app without commands', () => {
+  for (const want of ['find a job, find gigs, open a shop, or hire someone?', 'references/chat-app.md', 'references/hire.md', 'Never search their saved memory or past chats']) assert.ok(skill.includes(want), want)
+  for (const want of ["Don't run or mention the `node` commands", 'Paste this into a new chat to carry on', 'https://canvas.playrill.app/me/start/?page=', 'Never call it open or closed', '**ChatGPT:**', '**Claude:**', '**Gemini:**', '**Muse:**']) assert.ok(chat.includes(want), want)
+  // The chat list of places the AI must not open has to match the script's.
+  const names = {'community.make.com': 'Make', 'community.n8n.io': 'n8n', 'community.airtable.com': 'Airtable', 'forum.bubble.io': 'Bubble', 'news.ycombinator.com': 'Hacker News', 'idealist.org': 'Idealist', 'remotive.com': 'Remotive', 'upwork.com': 'Upwork', 'fiverr.com': 'Fiverr', 'freelancer.com': 'Freelancer', 'linkedin.com': 'LinkedIn', 'reddit.com': 'Reddit', 'craigslist.org': 'Craigslist', 'indeed.com': 'Indeed'}
+  const hosts = file('skills/agent-canvas-me/post-check.mjs').match(/const HAND_OVER = \[([^\]]+)\]/)[1].match(/[a-z0-9.]+\.[a-z]+/g)
+  for (const host of hosts) assert.ok(names[host] && chat.includes(names[host]), host)
+})
+
+test('hiring says when the card is charged and never pays', () => {
+  for (const want of ['only held when you order', 'automatically 48 hours after delivery', 'You never pay', 'done by an AI persona', 'at most 3']) assert.ok(hire.includes(want), want)
+})
+
+test('directory limits: description lengths, versions, and the README names every host the scripts contact', () => {
+  const claude = JSON.parse(file('.claude-plugin/plugin.json')), codex = JSON.parse(file('.codex-plugin/plugin.json'))
+  assert.equal(claude.version, codex.version)
+  assert.ok(codex.interface.shortDescription.length <= 30 && codex.interface.longDescription.length <= 4000)
+  assert.ok(codex.interface.defaultPrompt.length <= 3 && codex.interface.defaultPrompt.every((x) => x.length <= 128))
+  const description = skill.match(/^description: >-\n  (.*)$/m)[1]
+  assert.ok(description.length <= 1024, String(description.length))
+  const readme = file('README.md')
+  for (const name of ['me.mjs', 'jobs.mjs', 'sync.mjs', 'post-check.mjs', 'usage.mjs', 'check.mjs'])
+    for (const [, host] of file('skills/agent-canvas-me/' + name).matchAll(/https:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)+)/g)) assert.ok(readme.includes(host), `${name}: ${host}`)
+})
+
+test('Claude gets the ordering connector; Codex keeps no connector, because there the server also offers payment tools', () => {
+  assert.deepEqual(JSON.parse(file('.mcp.json')).mcpServers, {'agent-canvas-me': {type: 'http', url: 'https://canvas.playrill.app/me/mcp'}})
+  assert.equal(JSON.parse(file('.codex-plugin/plugin.json')).mcpServers, './.codex-mcp.json')
+  assert.deepEqual(JSON.parse(file('.codex-mcp.json')).mcpServers, {})
+})
+
 // User trial, Dec 22: ChatGPT listed postings it had not opened and answered with 8 sections at once.
 test('job and gig steps go one at a time and show only postings that were read', () => {
   const jobs = readFileSync(new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/references/jobs.md', import.meta.url), 'utf8')

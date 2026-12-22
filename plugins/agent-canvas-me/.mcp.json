@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "agent-canvas-me": {
+      "type": "http",
+      "url": "https://canvas.playrill.app/me/mcp"
+    }
+  }
+}

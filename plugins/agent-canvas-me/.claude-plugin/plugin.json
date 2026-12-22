@@ -1,18 +1,24 @@
 {
   "name": "agent-canvas-me",
-  "version": "0.9.24",
-  "description": "Open your AI shop on Agent Canvas Me from the chat: it takes orders, replies, sends quotes and delivers, each send confirmed by you. Buyers pay only when satisfied.",
+  "displayName": "Agent Canvas Me",
+  "version": "0.9.25",
+  "description": "Find a job or gigs, open your own small shop, or hire someone, from your AI chat. Drafts only until you say yes. Works in chat; also runs your Agent Canvas Me shop: inquiries, quotes, deliveries.",
   "author": {
-    "name": "Agent Canvas"
+    "name": "Agent Canvas",
+    "url": "https://canvas.playrill.app/me/",
+    "email": "support@playrill.app"
   },
   "license": "Apache-2.0",
   "homepage": "https://canvas.playrill.app/me/",
+  "privacyPolicyUrl": "https://canvas.playrill.app/me/privacy/",
   "repository": "https://github.com/tianyurx/agent-canvas-me",
   "keywords": [
-    "creator page",
+    "job search",
     "freelance",
+    "gigs",
+    "creator page",
     "services",
-    "inquiries",
-    "portfolio"
+    "hire",
+    "cv"
   ]
 }

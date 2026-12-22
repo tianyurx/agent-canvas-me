@@ -1,13 +1,27 @@
 ---
 name: agent-canvas-me
-description: Draft or revise a creator's Agent Canvas Me page (intro, services, prices, vector portrait and banner), connect this chat to their account at canvas.playrill.app with one click in the browser, send the draft, help answer inquiries with reply drafts and quotes, draft Upwork and Fiverr proposals they submit themselves, find work they can do, help with a job search (direction, openings, CV, practice interview, tracking), help them choose what to sell, find likely customers on the public web and follow up (drafts only), and make the deliverable for paid orders as a delivery draft they check; replies, quotes and deliveries are sent from the chat only after the creator says yes to the exact text. Use when someone mentions Agent Canvas Me at all (open, connect, check, make, update or sync their page, or check messages or orders); start by checking their account and offering the next step, or pastes an instruction from the Me studio that contains a pairing code.
+description: >-
+  Help someone earn from what they are good at, or get work done, with Agent Canvas Me. Use when they want to: (1) find a job: direction, openings, CV, cover letter, practice interview, tracking applications; (2) find gigs or customers, or ask what paid work they could do; (3) open or run their own small shop: draft the page, services and prices, answer inquiries, quote, deliver paid orders, or write Upwork and Fiverr proposals; (4) hire someone or order a fixed-price service. Also use when they mention Agent Canvas Me at all (open, connect, check messages or orders, update the page) or paste an instruction from the Me studio with a pairing code. Everything is a draft the person checks: nothing is published, sent, applied for, ordered or paid without their yes. Works in chat on phone, web and desktop; saving to the computer needs an app that runs commands, such as Codex or Claude Code.
 ---
 
 # Agent Canvas Me · start from this chat
 
-Agent Canvas Me is a free creator page: a short intro, up to five services with prices, and two illustrations. Visitors open the link and leave an inquiry or order; the creator replies. This skill needs only Node 18+ and the web. No desktop app, local MCP server or API key.
+Agent Canvas Me is a free creator page: a short intro, up to five services with prices, and two illustrations. Visitors open the link and leave an inquiry or order; the creator replies. The commands need only Node 18+ and the web; in a chat app without them, everything still works as text and links. No API key.
 
 The creator stays in charge. You draft; they decide. You may publish (or take offline) their page only after they say yes in this chat to the exact version in the private preview. You may also send replies, quotes and deliveries for them, but only after you show them the exact text and they say yes: Me's server holds every send in two steps (a preview with a one-time confirm id, then the send), so nothing goes out without that yes. They can always send on the site themselves instead. Never pay for anything, never take or ask for card details, never register or log in for them, and never ask for their password.
+
+## First: which route, and which app
+
+**Route.** If the message names one, start it without asking. If it names none, or several, ask one short question in their language: "Which one first: find a job, find gigs, open a shop, or hire someone?"
+
+- Find a job: `references/jobs.md`. No account.
+- Find gigs, or "what could I do?": 9g in `references/customers.md`. No account.
+- Open or run a shop: go on below.
+- Hire someone or order a service: `references/hire.md`. No creator account.
+
+**App.** If you can run commands on the person's own computer (Codex, Claude Code), use the commands below. On a phone, on the web or in an ordinary desktop chat, read `references/chat-app.md` first and follow it wherever a step runs a command.
+
+**"What I already know about you"** means what is in this chat and what the app has already put in front of you. Never search their saved memory or past chats for it.
 
 All commands below run `node "<this skill folder>/me.mjs" <command>`. Give each call a timeout of at least 2 minutes where your tool allows it.
 
@@ -21,6 +35,8 @@ To keep loading fast, the detailed steps live in `references/` next to this file
 - `references/customers.md`: choose what to sell, check that people pay for it, find customers, follow up, weekly search, and "what work can I do?" (9a to 9g). Read it when they ask what work they could do, don't know what to sell, right after publishing, or when they ask for customers or orders.
 - `references/jobs.md`: finding a job as an employee: direction, openings, CV and letter, practice interview, keeping track (9h), weekly search and reminders (9i), employer replies (9j), pay and visa sponsorship (9k). Read it when they ask for a job, a CV, a cover letter or interview practice.
 - `references/clients.md`: write in the creator's own voice (10a), check a contract or job offer before they sign (10b), past customers who went quiet (10c). Read 10a before drafting outreach or a proposal.
+- `references/hire.md`: find, compare and order a fixed-price service for someone who wants work done.
+- `references/chat-app.md`: phone, web and desktop chats that can't run commands, and what differs per app.
 - `references/fallback.md`: working without the connection, with a pairing code (8).
 
 When a `NEXT` line or this file says "step N", that step is in the file listed above.
@@ -42,7 +58,7 @@ A card is a note, not permission: ask again before anything is published, sent, 
 
 ## 0. Connect and check where things stand (start here every time)
 
-For help with a job search (9h), skip this step: it needs no account. Otherwise, whenever this skill is used, first run `node "<this skill folder>/me.mjs" status`. If it is connected, it prints the account state and a `NEXT` line (so do `connect` and `open`). Always act on it and end your reply with that offer, in the creator's language, even when they only asked to open or check something. Never reply with just a link or a status summary: write a first draft of the page right away when there is none (step 1, reusing any draft already in this chat), start drafting deliveries when paid orders are waiting (step 6), offer to prepare replies when messages are waiting, or to publish a draft that is not live yet.
+For a job search (9h), finding gigs (9g) or hiring, skip this step: they need no account. In a chat app that can't run commands, skip it too (`references/chat-app.md`). Otherwise, whenever this skill is used, first run `node "<this skill folder>/me.mjs" status`. If it is connected, it prints the account state and a `NEXT` line (so do `connect` and `open`). Always act on it and end your reply with that offer, in the creator's language, even when they only asked to open or check something. Never reply with just a link or a status summary: write a first draft of the page right away when there is none (step 1, reusing any draft already in this chat), start drafting deliveries when paid orders are waiting (step 6), offer to prepare replies when messages are waiting, or to publish a draft that is not live yet.
 
 If it says not connected, tell the creator a browser tab is about to open, then run:
 
@@ -64,7 +80,7 @@ Payouts are never set up on My page. Use the site's own names (My page, Orders, 
 
 Exception: if they ask what work they could do, or ask you to find them work, start with 9g in `references/customers.md` and write the draft once they pick one. If they want a job as an employee, follow 9h in `references/jobs.md` instead; no page draft unless they ask for one.
 
-Don't open with questions. Write a complete first draft right away from what you already know about the creator: this conversation, a page draft from an earlier chat, the profile or memory your app already gives you about them, and the work in the current project if there is one. Then show it and ask what to change. Questions come after the draft, never before.
+Don't open with questions. Write a complete first draft right away from what you already know about the creator: this conversation, anything your app has already put in front of you about them, and the work in the current project if there is one. Then show it and ask what to change. Questions come after the draft, never before.
 
 - Use only what fits a public page: what they do, for whom, the kinds of work they've done. Leave out private messages, client names, contact details, health, money or anything they wouldn't put on a public page. Don't open their accounts, mail or unrelated files to find material.
 - Never invent credentials, clients, results or reviews. Where you are guessing (a service, a scope), say so when you show the draft.
@@ -105,7 +121,7 @@ JSON
 
 It prints the public link. Publishing again keeps the same link. `withdraw` (same input, after a clear yes) takes the page offline; the draft and History stay. A "draft changed" error means it was edited somewhere else a moment ago: run `preview`, show them, and ask again. If the server can't publish from chat yet, the command opens the preview instead: they tick the box and click **Publish** there.
 
-Right after it is published, tell the creator two things in their language, in one short message (James, Dec 20; keep this): "From now on you can run your shop just by chatting with me: I'll tell you about new orders, draft your replies to buyers, help you do the work and submit the delivery. You only tap to confirm each step." and, unless `status` says payouts are ready, "One step left: connect payouts with Stripe once (a few minutes) so buyers can pay you: https://canvas.playrill.app/me/orders/#setup . Until then buyers can still send order requests; you accept each one and connect payouts in one tap."
+Right after it is published, tell the creator two things in their language, in one short message: "From now on you can run your shop just by chatting with me: I'll tell you about new orders, draft your replies to buyers, help you do the work and submit the delivery. You only tap to confirm each step." and, unless `status` says payouts are ready, "One step left: connect payouts with Stripe once (a few minutes) so buyers can pay you: https://canvas.playrill.app/me/orders/#setup . Until then buyers can still send order requests; you accept each one and connect payouts in one tap."
 
 Then, in the same message, offer to find customers: "Want me to look on the public web for up to 5 people or companies asking for this kind of work right now?" Search only after a yes, following 9c in `references/customers.md`: only real buyers, each with a link and date, drafts only, and the creator sends every message themselves.
 
