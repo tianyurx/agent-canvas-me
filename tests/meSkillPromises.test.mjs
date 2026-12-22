@@ -56,3 +56,8 @@ test('someone who asks what work they can do gets work first, then a page', () =
   assert.ok(skill.includes('Exception: if they ask what work they could do'))
   for (const want of ['Already asked for', 'Not asked for yet', 'nobody has asked', 'never private individuals', 'Never promise work or income']) assert.ok(customers.includes(want), want)
 })
+
+// Fable's test, Dec 22: plain searches found only sellers' ads, and list dates were last replies.
+test('leads come from boards where buyers post, each one opened and checked', () => {
+  for (const want of ['Go to the boards where buyers post', 'Open every post before you show it', 'original post date', 'say where you looked', 'never goes through Me is still a good result']) assert.ok(customers.includes(want), want)
+})
