@@ -1,6 +1,6 @@
 ---
 name: agent-canvas-me
-description: Draft or revise a creator's Agent Canvas Me page (intro, services, prices, vector portrait and banner), connect this chat to their account at canvas.playrill.app with one click in the browser, send the draft, help answer inquiries with reply drafts and quotes, draft Upwork and Fiverr proposals they submit themselves, help them choose what to sell, find likely customers on the public web and follow up (drafts only), and make the deliverable for paid orders as a delivery draft they check; replies, quotes and deliveries are sent from the chat only after the creator says yes to the exact text. Use when someone mentions Agent Canvas Me at all (open, connect, check, make, update or sync their page, or check messages or orders); start by checking their account and offering the next step, or pastes an instruction from the Me studio that contains a pairing code.
+description: Draft or revise a creator's Agent Canvas Me page (intro, services, prices, vector portrait and banner), connect this chat to their account at canvas.playrill.app with one click in the browser, send the draft, help answer inquiries with reply drafts and quotes, draft Upwork and Fiverr proposals they submit themselves, find work they can do, help them choose what to sell, find likely customers on the public web and follow up (drafts only), and make the deliverable for paid orders as a delivery draft they check; replies, quotes and deliveries are sent from the chat only after the creator says yes to the exact text. Use when someone mentions Agent Canvas Me at all (open, connect, check, make, update or sync their page, or check messages or orders); start by checking their account and offering the next step, or pastes an instruction from the Me studio that contains a pairing code.
 ---
 
 # Agent Canvas Me · start from this chat
@@ -18,7 +18,7 @@ To keep loading fast, the detailed steps live in `references/` next to this file
 - `references/page.md`: import from another site (1b), the page JSON (2), service settings (2b), optional details (4b), look, links and story (4c), English version (4d). Read it before writing or changing a page draft.
 - `references/orders.md`: inquiries (5), paid orders and deliveries (6), their numbers (6b), pricing (7). Read it when messages or orders are waiting.
 - `references/proposals.md`: Upwork and Fiverr proposals, and finding Upwork jobs with the creator's own Upwork connector (6c).
-- `references/customers.md`: choose what to sell, check that people pay for it, find customers, follow up, weekly search (9a to 9f). Read it when they don't know what to sell, right after publishing, or when they ask for customers or orders.
+- `references/customers.md`: choose what to sell, check that people pay for it, find customers, follow up, weekly search, and "what work can I do?" (9a to 9g). Read it when they ask what work they could do, don't know what to sell, right after publishing, or when they ask for customers or orders.
 - `references/fallback.md`: working without the connection, with a pairing code (8).
 
 When a `NEXT` line or this file says "step N", that step is in the file listed above.
@@ -51,6 +51,8 @@ It opens canvas.playrill.app. The creator signs up or logs in (email, Google or 
 Payouts are never set up on My page. Use the site's own names (My page, Orders, Inbox) when you talk to the creator, not "Studio".
 
 ## 1. Write a first draft straight away (no questionnaire)
+
+Exception: if they ask what work they could do, or ask you to find them work, start with 9g in `references/customers.md` and write the draft once they pick one.
 
 Don't open with questions. Write a complete first draft right away from what you already know about the creator: this conversation, a page draft from an earlier chat, the profile or memory your app already gives you about them, and the work in the current project if there is one. Then show it and ask what to change. Questions come after the draft, never before.
 
