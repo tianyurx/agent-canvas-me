@@ -5,7 +5,7 @@ import {spawnSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {calendar, render, unconfirmed} from '../plugins/agent-canvas-me/skills/agent-canvas-me/jobs.mjs'
+import {calendar, render, unconfirmed, sponsor} from '../plugins/agent-canvas-me/skills/agent-canvas-me/jobs.mjs'
 
 const JOBS = fileURLToPath(new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/jobs.mjs', import.meta.url))
 const BACKGROUND = 'Test Person, test@example.com, example.com/work. Administrator at Example Ltd, 2021 to 2025. Built the booking list for four teams. Six years in offices.'
@@ -128,4 +128,17 @@ test('fit lists what the background does not show and accepts only real quotes',
   assert.match(ask([{need: 'forklift licence', evidence: 'drove a forklift'}]).err, /Not in the confirmed background/)
   assert.match(ask([{need: 'forklift licence', evidence: '...'}]).err, /Not in the confirmed background/)
   assert.match(ask([{need: 'Airtable experience'}], {background: ''}).err, /no confirmed background/)
+})
+
+test('sponsor lookup reads both official formats and never says no', () => {
+  const uk = Buffer.from('"Organisation Name","Town/City","County","Type & Rating","Route"\r\n"Example Homes Ltd","Leeds","","Worker (A rating)","Skilled Worker"\r\n"Acme, ""North"" Limited","York","","Worker (A rating)","Creative Worker"\r\n')
+  const found = sponsor(uk, 'Example Homes')
+  assert.equal(found.result, 'name found')
+  assert.equal(found.same_name[0].Route, 'Skilled Worker')
+  assert.equal(sponsor(uk, 'Acme "North"').result, 'name found')
+  assert.equal(sponsor(uk, 'Example').result, 'only similar names')
+  assert.equal(sponsor(uk, 'Nobody Inc').result, 'unconfirmed')
+  const us = Buffer.from('\uFEFFFiscal Year\tEmployer (Petitioner) Name\tInitial Approval\r\n2025\tEXAMPLE HOMES INC\t3\r\n', 'utf16le')
+  assert.equal(sponsor(us, 'Example Homes').same_name[0]['Fiscal Year'], '2025')
+  assert.throws(() => sponsor(Buffer.from('a,b\n1,2\n'), 'x'), /official sponsor lists/)
 })

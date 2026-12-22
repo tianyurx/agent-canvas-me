@@ -10,6 +10,7 @@ import {pathToFileURL} from 'node:url'
 
 const HELP = `node jobs.mjs layout OUT [--force]   CV or letter as JSON on stdin; writes OUT.html, and OUT.pdf if Chrome, Edge or Chromium is installed
 node jobs.mjs fit                    {"posting":"full text","requirements":[{"need":"exact words from the posting","evidence":"exact words from the background, or empty"}]} on stdin
+node jobs.mjs sponsor FILE EMPLOYER  look an employer up in an official sponsor list you downloaded (UK register or US H-1B data, .csv)
 node jobs.mjs add                    {"employer","title","link","applied":"YYYY-MM-DD","status","next","next_date":"YYYY-MM-DD","note"} on stdin
 node jobs.mjs update ID              the fields to change, on stdin
 node jobs.mjs remove ID
@@ -80,6 +81,43 @@ export function fit(posting, requirements, facts) {
     else out.shown.push({need, evidence})
   }
   return out
+}
+
+// Official sponsor lists. A miss is never a "no": lists hold legal names, not brands, and lag behind. (That rule, and the UK
+// register's column names, come from career-ops' sponsor-check, MIT.) The file is downloaded separately; nothing here goes online.
+function csv(text) {
+  const mark = (text.split(/\r?\n/, 1)[0].match(/\t/g) || []).length ? '\t' : ','
+  const rows = []; let row = [], cell = '', quoted = false
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
+    if (quoted) { if (c !== '"') cell += c; else if (text[i + 1] === '"') { cell += '"'; i++ } else quoted = false }
+    else if (c === '"' && !cell) quoted = true
+    else if (c === mark) { row.push(cell); cell = '' }
+    else if (c === '\n') { row.push(cell.replace(/\r$/, '')); rows.push(row); row = []; cell = '' }
+    else cell += c
+  }
+  if (cell || row.length) rows.push([...row, cell.replace(/\r$/, '')])
+  return rows
+}
+const FORMS = /\b(ltd|limited|plc|llp|llc|inc|incorporated|corp|corporation|co|company)\b/g
+const legal = (v) => squash(v).replace(FORMS, ' ').replace(/ +/g, ' ').trim() || squash(v)
+
+export function sponsor(bytes, employer) {
+  const text = (bytes[0] === 0xff && bytes[1] === 0xfe ? bytes.toString('utf16le') : bytes.toString('utf8')).replace(/^\uFEFF/, '')
+  const [head = [], ...rows] = csv(text)
+  const at = head.findIndex((h) => /^(organi[sz]ation name|employer\b.*)$/i.test(h.trim()))
+  if (at < 0) fail('No "Organisation Name" or "Employer" column: this is not one of the official sponsor lists.')
+  const want = legal(employer)
+  if (!want) fail('Give the employer\'s name.')
+  const show = (row) => Object.fromEntries(head.map((h, i) => [h.trim(), String(row[i] ?? '').trim()]).filter(([h, v]) => h && v))
+  const same = [], similar = []
+  for (const row of rows) {
+    const name = legal(row[at])
+    if (name && name === want) same.push(row)
+    else if (name && want.length > 2 && (` ${name} `.includes(` ${want} `) || (name.length > 3 && ` ${want} `.includes(` ${name} `)))) similar.push(row)
+  }
+  return {result: same.length ? 'name found' : similar.length ? 'only similar names' : 'unconfirmed', same_name: same.slice(0, 10).map(show), similar_names: similar.slice(0, 10).map(show),
+    more: Math.max(0, same.length - 10) + Math.max(0, similar.length - 10)}
 }
 
 // CV: {lang, paper, name, headline, contacts[], summary, sections:[{heading, text, items:[{title, org, place, dates, text, bullets[]}], bullets[]}]}
@@ -256,6 +294,10 @@ function main([cmd, arg, ...rest]) {
     if (!facts.trim()) fail('There is no confirmed background to compare with. Show them their background first, then save it or pass it as "background" in this JSON.')
     console.log(JSON.stringify(fit(d.posting, d.requirements, facts), null, 1))
     console.log('NEXT: "not_shown" means the background does not say it, not that they lack it. Ask about the must-haves. Judge yourself whether each piece of evidence really meets its requirement.')
+  } else if (cmd === 'sponsor' && arg && rest.length) {
+    if (!existsSync(arg)) fail(`${arg} does not exist. Download the official list first.`)
+    console.log(JSON.stringify(sponsor(readFileSync(arg), rest.join(' ')), null, 1))
+    console.log('NEXT: a found name means this name is on the list, not that they will sponsor this job: check that it is the same company, and the route or year. "unconfirmed" never means they won\'t sponsor. Either way the person asks the employer.')
   } else if (cmd === 'add') console.log(JSON.stringify(track.add(stdin())))
   else if (cmd === 'update') console.log(JSON.stringify(track.update(arg, stdin())))
   else if (cmd === 'remove') console.log(JSON.stringify(track.remove(arg)))
