@@ -151,9 +151,10 @@ test('a progress card is kept per route, only after a yes, and is short', (t) =>
   assert.match(run(dir, ['card']).out, /No progress card/)
   assert.equal(run(dir, ['card', 'save'], {...one, they_agreed: true}).code, 0)
   assert.equal(run(dir, ['card', 'save'], {route: 'shop', goal: 'Open a shop', next: 'Draft it', they_agreed: true}).code, 0)
-  assert.equal(run(dir, ['card', 'save'], {...one, next: 'Search openings', they_agreed: true}).code, 0)
+  assert.equal(run(dir, ['card', 'save'], {...one, next: 'Search openings', facts: 'Six years in offices', guesses: 'May want part-time', they_agreed: true}).code, 0)
   const cards = JSON.parse(run(dir, ['card']).out)
   assert.equal(cards.job.next, 'Search openings')
+  assert.deepEqual([cards.job.facts, cards.job.guesses], ['Six years in offices', 'May want part-time'])
   assert.equal(cards.shop.goal, 'Open a shop')
   if (process.platform !== 'win32') assert.equal(statSync(join(dir, 'config', 'progress-cards.json')).mode & 0o777, 0o600)
   assert.match(run(dir, ['card', 'save'], {...one, route: 'other', they_agreed: true}).err, /must be one of/)
@@ -169,5 +170,5 @@ test('a progress card is kept per route, only after a yes, and is short', (t) =>
 
 test('the skill uses the card on all four routes and never as permission', () => {
   const skill = readFileSync(new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/SKILL.md', import.meta.url), 'utf8')
-  for (const want of ['## Progress card (all four routes)', '**Waiting for you**', 'Only they change the goal', 'A card is a note, not permission']) assert.ok(skill.includes(want), want)
+  for (const want of ['## Progress card (all four routes)', '**Waiting for you**', 'not side questions', 'Only they change the goal', 'A card is a note, not permission']) assert.ok(skill.includes(want), want)
 })

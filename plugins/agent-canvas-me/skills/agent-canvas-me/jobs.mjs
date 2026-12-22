@@ -16,7 +16,7 @@ node jobs.mjs update ID              the fields to change, on stdin
 node jobs.mjs remove ID
 node jobs.mjs list                   every application, what is due first
 node jobs.mjs background             show the saved background; "background save" with {"text":"...","they_confirmed":true} on stdin; "background remove"
-node jobs.mjs card                   every saved progress card; "card save" with {"route":"job|gigs|shop|hire","goal","done":[],"next","waiting","they_agreed":true} on stdin; "card remove ROUTE"
+node jobs.mjs card                   every saved progress card; "card save" with {"route":"job|gigs|shop|hire","goal","done":[],"next","waiting","facts","guesses","they_agreed":true} on stdin; "card remove ROUTE"
 node jobs.mjs new                    {"links":["https://..."]} on stdin: prints only the links not shown before, and remembers them
 node jobs.mjs remind OUT [--force]   a calendar file (OUT.ics) with every dated next step`
 
@@ -221,7 +221,7 @@ export const card = {
     }
     const done = list(input.done, 'done').map((v) => line(v, 'done')).filter(Boolean)
     if (done.length > 10) fail('"done" has more than 10 lines. Merge the older ones.')
-    const made = {goal: line(input.goal, 'goal'), done, next: line(input.next, 'next'), waiting: line(input.waiting, 'waiting'), updated: today}
+    const made = {goal: line(input.goal, 'goal'), done, next: line(input.next, 'next'), waiting: line(input.waiting, 'waiting'), facts: line(input.facts, 'facts'), guesses: line(input.guesses, 'guesses'), updated: today}
     if (!made.goal || !made.next) fail('"goal" and "next" are needed.')
     write(file('progress-cards.json'), JSON.stringify({...card.read(), [input.route]: made}, null, 1) + '\n')
     return made
