@@ -5,9 +5,10 @@ import {spawnSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {render} from '../plugins/agent-canvas-me/skills/agent-canvas-me/jobs.mjs'
+import {calendar, render, unconfirmed} from '../plugins/agent-canvas-me/skills/agent-canvas-me/jobs.mjs'
 
 const JOBS = fileURLToPath(new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/jobs.mjs', import.meta.url))
+const BACKGROUND = 'Test Person, test@example.com, example.com/work. Administrator at Example Ltd, 2021 to 2025. Built the booking list for four teams. Six years in offices.'
 const CV = {name: 'Test Person', headline: 'Office administrator', contacts: ['test@example.com', 'https://example.com/work/'],
   sections: [{heading: 'Experience', items: [{title: 'Administrator', org: 'Example Ltd', dates: '2021 to 2025', bullets: ['Built the booking list']}]}]}
 
@@ -35,8 +36,52 @@ test('a letter keeps its paragraphs', () => {
   assert.ok(page.includes('<p>One.</p><p>Two &amp; three.</p>'))
 })
 
+test('a CV with anything they did not confirm is stopped', (t) => {
+  assert.deepEqual(unconfirmed(CV, BACKGROUND), [])
+  assert.deepEqual(unconfirmed({...CV, headline: '6 years, 4 teams'}, BACKGROUND), [])
+  const edit = (item) => ({...CV, sections: [{heading: 'Experience', items: [{...CV.sections[0].items[0], ...item}]}]})
+  assert.match(unconfirmed(edit({title: 'Senior administrator'}), BACKGROUND).join(), /Senior administrator/)
+  assert.match(unconfirmed(edit({org: 'Exam'}), BACKGROUND).join(), /organisation/)
+  assert.match(unconfirmed(edit({dates: '2019 to 2025'}), BACKGROUND).join(), /2019/)
+  assert.match(unconfirmed(edit({bullets: ['Cut costs by 30%']}), BACKGROUND).join(), /number 30/)
+  assert.match(unconfirmed({...CV, contacts: ['other@example.com']}, BACKGROUND).join(), /contact/)
+  assert.deepEqual(unconfirmed({name: '张测试', sections: [{heading: '经历', items: [{title: '行政', org: '示例公司'}]}]}, '我叫张测试,在示例公司做行政。'), [])
+  const letter = {name: 'Test Person', letter: {paragraphs: ['Your posting 4471 asks for 5 years.']}}
+  assert.equal(unconfirmed(letter, BACKGROUND).length, 2)
+  assert.deepEqual(unconfirmed(letter, BACKGROUND, 'Job 4471, 5 years needed'), [])
+  const dir = temp(t)
+  assert.match(run(dir, ['layout', 'cv'], CV).err, /no confirmed background/)
+  assert.match(run(dir, ['background', 'save'], {text: BACKGROUND}).err, /Show them the whole text first/)
+  assert.equal(run(dir, ['background', 'save'], {text: BACKGROUND, they_confirmed: true}).code, 0)
+  assert.match(run(dir, ['layout', 'cv'], edit({title: 'Manager'})).err, /Not laid out[^]*Manager/)
+  assert.ok(!existsSync(join(dir, 'cv.html')))
+  assert.equal(run(dir, ['layout', 'cv'], CV).code, 0)
+  run(dir, ['background', 'remove'])
+  assert.match(run(dir, ['background']).out, /No background/)
+})
+
+test('a repeated search gets only links not shown before', (t) => {
+  const dir = temp(t), ask = (...links) => JSON.parse(run(dir, ['new'], {links}).out).new_links
+  assert.deepEqual(ask('https://example.com/1', 'https://example.com/1/', 'https://example.com/2?id=1'), ['https://example.com/1', 'https://example.com/2?id=1'])
+  assert.deepEqual(ask('https://example.com/1#apply', 'https://example.com/2?id=2'), ['https://example.com/2?id=2'])
+})
+
+test('follow-up dates become a calendar file', (t) => {
+  const dir = temp(t)
+  assert.match(run(dir, ['remind', 'dates']).err, /No application/)
+  run(dir, ['add'], {employer: 'Due, Ltd', title: 'Admin', next: 'follow up', next_date: '2026-12-31'})
+  assert.equal(run(dir, ['remind', 'dates']).code, 0)
+  const ics = readFileSync(join(dir, 'dates.ics'), 'utf8')
+  assert.ok(ics.includes('DTSTART;VALUE=DATE:20261231') && ics.includes('DTEND;VALUE=DATE:20270101') && ics.includes('Due\\, Ltd'))
+  assert.equal(run(dir, ['remind', 'dates']).code, 1)
+  const long = calendar([{id: 1, employer: '示例公司'.repeat(30), title: 'x\nEND:VCALENDAR', next_date: '2026-12-31'}])
+  assert.ok(long.split('\r\n').every((l) => Buffer.byteLength(l) <= 75))
+  assert.equal(long.split('\r\n').filter((l) => l === 'END:VCALENDAR').length, 1)
+})
+
 test('layout never replaces a file without --force, and works without a browser', (t) => {
   const dir = temp(t)
+  run(dir, ['background', 'save'], {text: BACKGROUND, they_confirmed: true})
   const first = run(dir, ['layout', 'cv'], CV)
   assert.equal(first.code, 0, first.err)
   assert.match(first.out, /Save as PDF/)

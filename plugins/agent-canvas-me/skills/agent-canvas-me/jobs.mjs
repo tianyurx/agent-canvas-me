@@ -12,7 +12,10 @@ const HELP = `node jobs.mjs layout OUT [--force]   CV or letter as JSON on stdin
 node jobs.mjs add                    {"employer","title","link","applied":"YYYY-MM-DD","status","next","next_date":"YYYY-MM-DD","note"} on stdin
 node jobs.mjs update ID              the fields to change, on stdin
 node jobs.mjs remove ID
-node jobs.mjs list                   every application, what is due first`
+node jobs.mjs list                   every application, what is due first
+node jobs.mjs background             show the saved background; "background save" with {"text":"...","they_confirmed":true} on stdin; "background remove"
+node jobs.mjs new                    {"links":["https://..."]} on stdin: prints only the links not shown before, and remembers them
+node jobs.mjs remind OUT [--force]   a calendar file (OUT.ics) with every dated next step`
 
 const fail = (text) => { throw new Error(text) }
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]))
@@ -30,6 +33,36 @@ body{margin:0 auto;max-width:178mm;font:10.5pt/1.45 Arial,"Helvetica Neue","Libe
 @media screen{body{padding:12mm 16px}}h1{font-size:19pt;line-height:1.2;margin:0}h2{font-size:11.5pt;margin:15pt 0 5pt;padding-bottom:2pt;border-bottom:.75pt solid #777;break-after:avoid}
 h3{font-size:10.5pt;margin:8pt 0 0;break-after:avoid}p{margin:3pt 0}ul{margin:3pt 0;padding-left:14pt}li{margin:1.5pt 0;break-inside:avoid}a{color:inherit;text-decoration:none}
 .head{font-size:11.5pt}.meta{color:#444}.letter p{margin:0 0 9pt;white-space:pre-line}`
+
+// The confirmed background is the only source of facts. Before a CV or letter is laid out, its numbers, names, employers,
+// titles and contacts must all be in that text (or, for a letter, in the posting). Wording still needs a person's eye.
+const WORDS = {one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12}
+const plain = (v) => String(v ?? '').normalize('NFKC').toLowerCase()
+const squash = (v) => plain(v).replace(/https?:\/\/(www\.)?/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+const tight = (v) => squash(v).replace(/ /g, '')
+const numbers = (v) => (plain(v).match(/\d+(?:[.,]\d+)*/g) || []).map((n) => n.replace(/,(?=\d{3}(?!\d))/g, ''))
+const has = (text, part) => /[^\x00-\x7f]/.test(part) ? tight(text).includes(tight(part)) : ` ${squash(text)} `.includes(` ${squash(part)} `)
+
+export function unconfirmed(d, background, posting = '') {
+  const missing = []
+  const known = new Set(numbers(background))
+  for (const w of squash(background).split(' ')) if (WORDS[w]) known.add(String(WORDS[w]))
+  if (d.letter) for (const n of numbers(posting)) known.add(n)
+  const number = (v) => { for (const n of numbers(v)) if (!known.has(n)) missing.push(`the number ${n} in "${String(v).slice(0, 80)}"`) }
+  const name = (v, what) => { if (v && !has(background, v)) missing.push(`${what} "${v}"`) }
+  name(d.name, 'the name')
+  for (const c of list(d.contacts, 'contacts')) if (!tight(background).includes(tight(c))) missing.push(`the contact "${c}"`)
+  number(d.headline); number(d.summary)
+  if (d.letter) list(d.letter.paragraphs, 'letter.paragraphs').forEach(number)
+  for (const s of list(d.sections, 'sections')) {
+    number(s.text); list(s.bullets, 'bullets').forEach(number)
+    for (const i of list(s.items, 'items')) {
+      name(i.title, 'the title'); name(i.org, 'the organisation'); name(i.place, 'the place')
+      number(i.dates); number(i.text); list(i.bullets, 'bullets').forEach(number)
+    }
+  }
+  return [...new Set(missing)]
+}
 
 // CV: {lang, paper, name, headline, contacts[], summary, sections:[{heading, text, items:[{title, org, place, dates, text, bullets[]}], bullets[]}]}
 // Letter: {lang, paper, name, contacts[], letter:{date, to, paragraphs[]}}
@@ -84,18 +117,61 @@ export function layout(d, out, force = false) {
 }
 
 const FIELDS = ['employer', 'title', 'link', 'applied', 'status', 'next', 'next_date', 'note']
-const store = () => join(process.env.ME_CONFIG_DIR || join(homedir(), '.config', 'agent-canvas-me'), 'job-applications.json')
-function load() {
-  if (!existsSync(store())) return []
+const file = (name) => join(process.env.ME_CONFIG_DIR || join(homedir(), '.config', 'agent-canvas-me'), name)
+const store = () => file('job-applications.json')
+function load(path = store()) {
+  if (!existsSync(path)) return []
   let rows
-  try { rows = JSON.parse(readFileSync(store(), 'utf8')) } catch { fail(`${store()} can't be read. Nothing was changed.`) }
-  return Array.isArray(rows) ? rows : fail(`${store()} is not a list. Nothing was changed.`)
+  try { rows = JSON.parse(readFileSync(path, 'utf8')) } catch { fail(`${path} can't be read. Nothing was changed.`) }
+  return Array.isArray(rows) ? rows : fail(`${path} is not a list. Nothing was changed.`)
 }
-function save(rows) {
-  mkdirSync(dirname(store()), {recursive: true, mode: 0o700})
-  const temp = `${store()}.${process.pid}.tmp`
-  writeFileSync(temp, JSON.stringify(rows, null, 1) + '\n', {mode: 0o600})
-  renameSync(temp, store())
+function write(path, text) {
+  mkdirSync(dirname(path), {recursive: true, mode: 0o700})
+  const temp = `${path}.${process.pid}.tmp`
+  writeFileSync(temp, text, {mode: 0o600})
+  renameSync(temp, path)
+}
+const save = (rows, path = store()) => write(path, JSON.stringify(rows, null, 1) + '\n')
+
+export const background = {
+  path: () => file('background.txt'),
+  read: () => existsSync(file('background.txt')) ? readFileSync(file('background.txt'), 'utf8') : '',
+  save(input) {
+    const text = String(input?.text ?? '').trim()
+    if (!text) fail('"text" is empty.')
+    if (input.they_confirmed !== true) fail('Show them the whole text first. Save it with "they_confirmed":true only after they say it is right.')
+    write(file('background.txt'), text + '\n')
+  },
+  remove: () => rmSync(file('background.txt'), {force: true}),
+}
+
+// For a repeated search: which links has this person not been shown yet?
+export function onlyNew(links) {
+  const path = file('job-links-shown.json')
+  const shown = load(path), key = (l) => String(l).trim().replace(/#.*$/, '').replace(/\/$/, '')
+  const seen = new Set(shown), fresh = []
+  for (const l of list(links, 'links')) {
+    if (!/^https?:\/\//i.test(String(l))) fail('Each link must start with http:// or https://.')
+    if (!seen.has(key(l))) { seen.add(key(l)); fresh.push(String(l).trim()) }
+  }
+  if (fresh.length) save([...seen].slice(-5000), path)
+  return fresh
+}
+
+// Follow-up dates as all-day events, so reminders work without any account or server.
+export function calendar(rows) {
+  const text = (v) => String(v ?? '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[,;]/g, '\\$&')
+  const day = (d, add = 0) => new Date(Date.parse(`${d}T00:00:00Z`) + add * 864e5).toISOString().slice(0, 10).replace(/-/g, '')
+  const fold = (line) => { // lines of at most 75 bytes, never splitting a character
+    const out = []; let cur = '', size = 0
+    for (const ch of line) { const n = Buffer.byteLength(ch); if (size + n > 74) { out.push(cur); cur = ' '; size = 1 } cur += ch; size += n }
+    return [...out, cur].join('\r\n')
+  }
+  const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '')
+  const events = rows.filter((r) => r.next_date).flatMap((r) => ['BEGIN:VEVENT', `UID:job-${r.id}@agent-canvas-me.local`, `DTSTAMP:${stamp}`,
+    `DTSTART;VALUE=DATE:${day(r.next_date)}`, `DTEND;VALUE=DATE:${day(r.next_date, 1)}`, `SUMMARY:${text(`${r.next || 'Follow up'}: ${r.employer}, ${r.title}`)}`,
+    ...(r.link ? [`DESCRIPTION:${text(r.link)}`] : []), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Job search', 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT'])
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Agent Canvas Me//Job search//EN', ...events, 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n'
 }
 function realDate(v) {
   const t = /^\d{4}-\d\d-\d\d$/.test(v) ? new Date(`${v}T00:00:00Z`) : null
@@ -148,14 +224,30 @@ function stdin() {
 
 function main([cmd, arg, ...rest]) {
   if (cmd === 'layout' && arg && !arg.startsWith('--')) {
-    const made = layout(stdin(), arg, rest.includes('--force'))
-    console.log(made.pdf ? `PDF: ${made.pdf}\nWeb page: ${made.html}\nNEXT: look at the PDF yourself, then ask them to check it before they send it.`
-      : `Web page: ${made.html}\nNEXT: no PDF was made. They open the page in a browser and choose Print, then Save as PDF.`)
+    const d = stdin()
+    render(d) // shape errors first
+    const facts = background.read() || String(d.background ?? '')
+    if (!facts.trim()) fail('There is no confirmed background to check this against. Show them their background, and once they say it is right either save it ("background save", if they agree to keep it on this computer) or pass it as "background" in this JSON.')
+    const missing = unconfirmed(d, facts, String(d.posting ?? ''))
+    if (missing.length) fail(`Not laid out. These are not in the background they confirmed:\n- ${missing.join('\n- ')}\nTake them out, or ask whether they are true. If yes, add them to the background and have it confirmed again. Never add them on your own.`)
+    const made = layout(d, arg, rest.includes('--force'))
+    console.log(made.pdf ? `PDF: ${made.pdf}\nWeb page: ${made.html}\nNEXT: names, numbers and contacts match the confirmed background. Wording can't be checked by a script: read each sentence against it yourself, look at the PDF, then ask them to check it before they send it.`
+      : `Web page: ${made.html}\nNEXT: no PDF was made. They open the page in a browser and choose Print, then Save as PDF. Names, numbers and contacts match the confirmed background; read each sentence against it yourself.`)
   } else if (cmd === 'add') console.log(JSON.stringify(track.add(stdin())))
   else if (cmd === 'update') console.log(JSON.stringify(track.update(arg, stdin())))
   else if (cmd === 'remove') console.log(JSON.stringify(track.remove(arg)))
   else if (cmd === 'list') console.log(JSON.stringify({saved_in: store(), applications: track.list()}, null, 1))
-  else { console.log(HELP); if (cmd && cmd !== 'help') process.exitCode = 1 }
+  else if (cmd === 'background' && !arg) console.log(background.read() || 'No background is saved on this computer.')
+  else if (cmd === 'background' && arg === 'save') { background.save(stdin()); console.log(`Saved on this computer: ${background.path()}`) }
+  else if (cmd === 'background' && arg === 'remove') { background.remove(); console.log('Removed.') }
+  else if (cmd === 'new') console.log(JSON.stringify({new_links: onlyNew(stdin().links)}))
+  else if (cmd === 'remind' && arg && !arg.startsWith('--')) {
+    const rows = track.list().filter((r) => r.next_date), out = resolve(arg.replace(/\.ics$/i, '') + '.ics')
+    if (!rows.length) fail('No application has a "next_date" yet.')
+    if (existsSync(out) && !rest.includes('--force')) fail(`${out} already exists. Use another name, or --force after they agree to replace it.`)
+    write(out, calendar(rows))
+    console.log(`Calendar file: ${out} (${rows.length} reminders)\nNEXT: they open it to add the dates to their own calendar.`)
+  } else { console.log(HELP); if (cmd && cmd !== 'help') process.exitCode = 1 }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
