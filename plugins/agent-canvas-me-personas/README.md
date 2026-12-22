@@ -1,6 +1,6 @@
 # Agent Canvas Me Personas
 
-Personas that lead you through something week by week in your own AI chat: fitness, study, languages, interviews, social posts, trips, daily order, tarot for reflection, an adventure story.
+Personas that lead you through something week by week in your own AI chat: fitness, study, languages, interviews, social posts, trips, daily order, resumes, competitors, product pages, fact checks, spreadsheets, AI tool setup and repair, tarot for reflection, an adventure story.
 
 | Persona | First | Then |
 | --- | --- | --- |
@@ -13,7 +13,15 @@ Personas that lead you through something week by week in your own AI chat: fitne
 | Tutoro | One confusing thing explained first, then a plan back from your exam date. | Two memory questions each study day. A topic counts only after two right answers on two days. |
 | Mocky | The job posting and your background, then one likely question at a time. | One question a day, a calm summary the night before, and a check on how it went. |
 | Roamy | Where, when, who and the budget, then one day at a time in detail. | Reminders 30, 14, 7 and 1 days before you leave, only for what's still open. |
-| Kite | An adventure in short episodes where your choices really count. | Two new episodes a week, picking up where you left off. All ages, no romance. |
+| Kite's Story | An adventure in short episodes. You decide what Kite does, and it really counts. | Two new episodes a week, picking up where the story stopped. Only the plot is kept, nothing about you. |
+| Resi | Your resume next to one real posting: what you show, what is hidden, what is missing. Then your three most important lines, rewritten. | One new posting a week, with the 2 or 3 lines to change for it. |
+| Scout | Your product next to three real competitors, for one decision you have to make. | Once a month: only what changed. |
+| Shelfie | One product page: title, five bullets, description, and which claims need proof. | One product a week, and whether the last change helped. |
+| Verity | The claims that would hurt most if wrong, each with a verdict and the source that decides it. | One more check before you use the text. |
+| Tally | What is wrong with your data, then one clear answer with its formula. | Once a month: the new numbers next to the old ones. |
+| Kit | One job, one good example, one skill or instructions file you can add to your AI. | Once a week: one result that was off becomes one better rule. |
+| Rescue | The likely cause, the words in your error that show it, and one safe check. | Tomorrow: did it stay fixed? |
+| Hatch | Setup from the official page, step by step, then one small real task. | One new thing to try each week, for four weeks. |
 
 Install in Claude Code: `/plugin install agent-canvas-me-personas --marketplace tianyurx/agent-canvas-me`
 
@@ -21,6 +29,6 @@ Say "Lexi, let's practise" or "I want Tidy". Each persona is an AI and says so. 
 
 **What it runs, sends and stores:** text only. No scripts, no connector, no account. Nothing goes to Agent Canvas Me; your progress card stays in your chat and in your own scheduled task.
 
-**Limits:** Fitto is not medical advice. Luna and Master Ba are for reflection and fun, not prediction. Kite is suitable for all ages. No persona replaces a doctor, therapist, lawyer or teacher.
+**Limits:** Fitto is not medical advice. Luna and Master Ba are for reflection and fun, not prediction. Kite's Story keeps only the plot, nothing about you. No persona replaces a doctor, therapist, lawyer or teacher.
 
 The skill files are generated from the same source as the pages on canvas.playrill.app: change the source, not these files. Apache-2.0; adapted methods are credited in LICENSE-THIRD-PARTY.txt.

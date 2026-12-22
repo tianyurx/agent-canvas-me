@@ -7,7 +7,7 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const keys = readdirSync(new URL('skills/', root));
 
 test('every persona skill names itself and says when to use it', () => {
-  assert.equal(keys.length, 10);
+  assert.equal(keys.length, 18);
   for (const k of keys) {
     const [, name, description] = read(`skills/${k}/SKILL.md`).match(/^---\nname: (.+)\ndescription: (".+")\n---\n/) ?? [];
     assert.equal(name, k);
