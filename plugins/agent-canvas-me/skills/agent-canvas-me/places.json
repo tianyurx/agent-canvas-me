@@ -1,0 +1,506 @@
+{
+ "checked": "2026-12-22",
+ "access": {
+  "api": "Official connector or public API: the AI may use it.",
+  "page": "Public page whose terms don't forbid it: the AI opens one page at a time, never in bulk.",
+  "handover": "Automated access is not allowed: the AI gives the link and the person pastes the posts back."
+ },
+ "kinds": [
+  {
+   "group": "freelancer",
+   "id": "automation",
+   "name": "Automation (n8n, Make, Airtable, Bubble)",
+   "places": [
+    {
+     "id": "make-hire-help",
+     "name": "Make community, Hire Help",
+     "url": "https://community.make.com/c/hire-a-pro/hire-help/74",
+     "access": "handover",
+     "terms": "https://community.make.com/tos",
+     "terms_note": "\"You may not automate access to the forum, or monitor the forum.\"",
+     "newest": "2026-12-17",
+     "reply": "free, with a forum account",
+     "note": "Crowded: a post can get dozens of replies in days."
+    },
+    {
+     "id": "n8n-jobs",
+     "name": "n8n community, Jobs",
+     "url": "https://community.n8n.io/c/jobs/13",
+     "access": "handover",
+     "terms": "https://community.n8n.io/tos",
+     "terms_note": "\"You may not automate access to the forum, or monitor the forum, such as with a web crawler.\"",
+     "newest": "not confirmed for December",
+     "reply": "free, with a forum account",
+     "note": ""
+    },
+    {
+     "id": "airtable-jobs",
+     "name": "Airtable community, Jobs Board",
+     "url": "https://community.airtable.com/jobs-board-16",
+     "access": "handover",
+     "terms": "https://www.airtable.com/aup",
+     "terms_note": "Clause 1.2 bans robots and data gathering tools on its websites. It does not name the community site, so it is treated as covered.",
+     "newest": "2026-12-21 (last activity)",
+     "reply": "free, with a community account",
+     "note": ""
+    },
+    {
+     "id": "bubble-jobs",
+     "name": "Bubble forum, Jobs / Freelance",
+     "url": "https://forum.bubble.io/c/jobs-freelance/13",
+     "access": "handover",
+     "terms": "https://bubble.io/acceptable-use-policy",
+     "terms_note": "Section 2E bans crawlers and other tools that scrape the platform. It does not name the forum, so it is treated as covered.",
+     "newest": "2026-12-14",
+     "reply": "free, with a forum account",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "group": "freelancer",
+   "id": "websites",
+   "name": "Websites and WordPress",
+   "places": [
+    {
+     "id": "wordpress-jobs",
+     "name": "WordPress jobs board",
+     "url": "https://jobs.wordpress.net/",
+     "access": "page",
+     "terms": "https://jobs.wordpress.net/faq/",
+     "terms_note": "The FAQ says nothing about automated access.",
+     "newest": "2026-12-18",
+     "reply": "free, with the contact in each post",
+     "note": "Small (9 open posts), but several are real one-off paid projects. Posts are removed after 21 days."
+    }
+   ]
+  },
+  {
+   "group": "freelancer",
+   "id": "writing",
+   "name": "Writing and editing",
+   "places": [
+    {
+     "id": "himalayas",
+     "name": "Himalayas (remote jobs and contracts)",
+     "url": "https://himalayas.app/jobs",
+     "access": "api",
+     "terms": "https://himalayas.app/terms",
+     "terms_note": "Clause 30A allows an AI assistant acting for one person, and the public API. Name Himalayas and link to its page; no bulk copying.",
+     "newest": "2026-12-22",
+     "query": "https://himalayas.app/jobs/api/search?sort=recent&employment_type=Contractor&ai_training=hide&q=writer",
+     "reply": "free, on the employer's own form through Himalayas' link",
+     "note": "Dates are the last update, not always the first post. Check the country limits of each job."
+    },
+    {
+     "id": "problogger",
+     "name": "ProBlogger Jobs",
+     "url": "https://problogger.com/jobs/",
+     "access": "page",
+     "terms": "https://problogger.com/jobs/faqs/",
+     "terms_note": "The FAQ says nothing about automated access; no terms page was found.",
+     "newest": "2026-12-11",
+     "reply": "free candidate account needed",
+     "note": "Small (6 open posts). The one post opened showed its pay."
+    },
+    {
+     "id": "jobicy",
+     "name": "Jobicy (remote jobs and contracts)",
+     "url": "https://jobicy.com/",
+     "access": "api",
+     "terms": "https://jobicy.com/jobs-rss-feed.md",
+     "terms_note": "Public API, no permission needed. Name Jobicy as the source and keep its link.",
+     "newest": "2026-12-21",
+     "query": "https://jobicy.com/api/jobs?count=20&type=contract&industry=copywriting",
+     "reply": "not confirmed: the pages read do not say whether an account is needed",
+     "note": "Most contract posts here were translation."
+    }
+   ]
+  },
+  {
+   "group": "freelancer",
+   "id": "translation",
+   "name": "Translation and subtitles",
+   "places": [
+    {
+     "id": "himalayas",
+     "name": "Himalayas (remote jobs and contracts)",
+     "url": "https://himalayas.app/jobs",
+     "access": "api",
+     "terms": "https://himalayas.app/terms",
+     "terms_note": "Clause 30A allows an AI assistant acting for one person, and the public API. Name Himalayas and link to its page; no bulk copying.",
+     "newest": "2026-12-22",
+     "query": "https://himalayas.app/jobs/api/search?sort=recent&employment_type=Contractor&ai_training=hide&q=translator",
+     "reply": "free, on the employer's own form through Himalayas' link",
+     "note": "Dates are the last update, not always the first post. Check the country limits of each job."
+    },
+    {
+     "id": "jobicy",
+     "name": "Jobicy (remote jobs and contracts)",
+     "url": "https://jobicy.com/",
+     "access": "api",
+     "terms": "https://jobicy.com/jobs-rss-feed.md",
+     "terms_note": "Public API, no permission needed. Name Jobicy as the source and keep its link.",
+     "newest": "2026-12-22",
+     "query": "https://jobicy.com/api/jobs?count=20&type=contract&industry=copywriting",
+     "reply": "not confirmed: the pages read do not say whether an account is needed",
+     "note": "Many posts come from one agency."
+    },
+    {
+     "id": "proz",
+     "name": "ProZ translation jobs",
+     "url": "https://www.proz.com/chinese-to-english-translation-jobs/",
+     "access": "page",
+     "terms": "https://www.proz.com/user-agreement",
+     "terms_note": "The user agreement has no clause against automated reading, only against interfering with the site.",
+     "newest": "2026-12-21",
+     "reply": "free account; paying members can quote first, others some hours later",
+     "note": "This link is Chinese to English; other language pairs have their own page."
+    }
+   ]
+  },
+  {
+   "group": "freelancer",
+   "id": "design-video",
+   "name": "Design, illustration and video",
+   "places": [
+    {
+     "id": "himalayas",
+     "name": "Himalayas (remote jobs and contracts)",
+     "url": "https://himalayas.app/jobs",
+     "access": "api",
+     "terms": "https://himalayas.app/terms",
+     "terms_note": "Clause 30A allows an AI assistant acting for one person, and the public API. Name Himalayas and link to its page; no bulk copying.",
+     "newest": "2026-12-22",
+     "query": "https://himalayas.app/jobs/api/search?sort=recent&employment_type=Contractor&ai_training=hide&q=graphic%20designer",
+     "reply": "free, on the employer's own form through Himalayas' link",
+     "note": "Dates are the last update, not always the first post. Check the country limits of each job. For video, search video%20editor instead (139 found, newest 2026-12-19)."
+    },
+    {
+     "id": "creatorjobboard",
+     "name": "Creator Job Board, video editing",
+     "url": "https://creatorjobboard.com/jobs/category/video-editing",
+     "access": "page",
+     "terms": "https://creatorjobboard.com/terms",
+     "terms_note": "The terms say nothing about automated access.",
+     "newest": "2026-12-19",
+     "reply": "free, on the employer's own page",
+     "note": "Mostly full-time; look for the freelance and contract ones."
+    }
+   ]
+  },
+  {
+   "group": "early-career",
+   "id": "software",
+   "name": "Software",
+   "places": [
+    {
+     "id": "github-new-grad-positions",
+     "name": "New-grad tech jobs (Simplify)",
+     "url": "https://github.com/SimplifyJobs/New-Grad-Positions",
+     "access": "page",
+     "terms": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies",
+     "terms_note": "Section 7 limits what the information may be used for (no spam, no selling personal data). It does not forbid reading a public list.",
+     "newest": "79 posts from the last 7 days",
+     "reply": "free, on each employer's own page",
+     "note": "257 posts from the last 30 days. Read the README."
+    },
+    {
+     "id": "python-jobs",
+     "name": "Python.org job board",
+     "url": "https://www.python.org/jobs/",
+     "access": "page",
+     "terms": "https://www.python.org/about/legal/",
+     "terms_note": "The legal page says nothing about automated access.",
+     "newest": "2026-11-30",
+     "reply": "free, as each posting says",
+     "note": "18 posts, all about Python. Posts stay up for three months, so check the date."
+    },
+    {
+     "id": "hn-who-is-hiring",
+     "name": "Hacker News, Who is hiring? (monthly)",
+     "url": "https://news.ycombinator.com/submitted?id=whoishiring",
+     "access": "handover",
+     "terms": "https://www.ycombinator.com/legal",
+     "terms_note": "\"you will not engage in or use any data mining, robots, scraping or similar data gathering or extraction methods\"",
+     "newest": "2026-12-16",
+     "reply": "free, by the email or link in each post",
+     "note": "A new thread opens at the start of each month."
+    }
+   ]
+  },
+  {
+   "group": "early-career",
+   "id": "data",
+   "name": "Data and analysis",
+   "places": [
+    {
+     "id": "himalayas",
+     "name": "Himalayas (remote jobs and contracts)",
+     "url": "https://himalayas.app/jobs",
+     "access": "api",
+     "terms": "https://himalayas.app/terms",
+     "terms_note": "Clause 30A allows an AI assistant acting for one person, and the public API. Name Himalayas and link to its page; no bulk copying.",
+     "newest": "2026-12-19",
+     "query": "https://himalayas.app/jobs/api/search?sort=recent&seniority=Entry-level&q=junior%20data%20analyst",
+     "reply": "free, on the employer's own form through Himalayas' link",
+     "note": "Dates are the last update, not always the first post. Check the country limits of each job. Only 31 found in the US."
+    },
+    {
+     "id": "github-new-grad-positions",
+     "name": "New-grad tech jobs (Simplify), data section",
+     "url": "https://github.com/SimplifyJobs/New-Grad-Positions",
+     "access": "page",
+     "terms": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies",
+     "terms_note": "Section 7 limits what the information may be used for (no spam, no selling personal data). It does not forbid reading a public list.",
+     "newest": "79 posts from the last 7 days, all categories",
+     "reply": "free, on each employer's own page",
+     "note": "See the Data Science, AI & Machine Learning section."
+    }
+   ]
+  },
+  {
+   "group": "early-career",
+   "id": "support",
+   "name": "Customer support and operations",
+   "places": [
+    {
+     "id": "himalayas",
+     "name": "Himalayas (remote jobs and contracts)",
+     "url": "https://himalayas.app/jobs",
+     "access": "api",
+     "terms": "https://himalayas.app/terms",
+     "terms_note": "Clause 30A allows an AI assistant acting for one person, and the public API. Name Himalayas and link to its page; no bulk copying.",
+     "newest": "2026-12-21",
+     "query": "https://himalayas.app/jobs/api/search?sort=recent&seniority=Entry-level&q=customer%20support",
+     "reply": "free, on the employer's own form through Himalayas' link",
+     "note": "Dates are the last update, not always the first post. Check the country limits of each job. 1,784 found worldwide. Some are adult-content chat jobs: say so before showing one."
+    }
+   ]
+  },
+  {
+   "group": "early-career",
+   "id": "marketing",
+   "name": "Marketing and communications",
+   "places": [
+    {
+     "id": "himalayas",
+     "name": "Himalayas (remote jobs and contracts)",
+     "url": "https://himalayas.app/jobs",
+     "access": "api",
+     "terms": "https://himalayas.app/terms",
+     "terms_note": "Clause 30A allows an AI assistant acting for one person, and the public API. Name Himalayas and link to its page; no bulk copying.",
+     "newest": "not confirmed: only an October copy could be read",
+     "query": "https://himalayas.app/jobs/api/search?sort=recent&seniority=Entry-level&q=marketing",
+     "reply": "free, on the employer's own form through Himalayas' link",
+     "note": "Dates are the last update, not always the first post. Check the country limits of each job. Same source as the other searches, which were current."
+    }
+   ]
+  },
+  {
+   "group": "early-career",
+   "id": "environment-nonprofit",
+   "name": "Environment and nonprofits",
+   "places": [
+    {
+     "id": "tamu-natural-resources",
+     "name": "Texas A&M Natural Resources Job Board",
+     "url": "https://jobs.rwfm.tamu.edu/search/",
+     "access": "page",
+     "terms": "https://jobs.rwfm.tamu.edu/posting-guidelines-faqs",
+     "terms_note": "The guidelines say nothing about automated access; no separate terms page was found.",
+     "newest": "2026-12-17",
+     "reply": "free, as each posting says",
+     "note": "973 postings. Every posting shows a closing date. Mostly seasonal field work in the US."
+    },
+    {
+     "id": "idealist",
+     "name": "Idealist (nonprofits)",
+     "url": "https://www.idealist.org/en/nonprofit-jobs",
+     "access": "handover",
+     "terms": "https://www.idealist.org/en/terms-of-service",
+     "terms_note": "Section 3(d)(j) bans access by any \"automated program, expert system, electronic agent or bot\".",
+     "newest": "2026-10-01 (older saved copy)",
+     "reply": "not confirmed",
+     "note": "1,871 jobs on the copy read."
+    }
+   ]
+  },
+  {
+   "group": "student",
+   "id": "tech-internship",
+   "name": "Tech internships",
+   "places": [
+    {
+     "id": "github-summer2027-internships",
+     "name": "Summer 2027 tech internships (Simplify)",
+     "url": "https://github.com/SimplifyJobs/Summer2027-Internships",
+     "access": "page",
+     "terms": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies",
+     "terms_note": "Section 7 limits what the information may be used for (no spam, no selling personal data). It does not forbid reading a public list.",
+     "newest": "385 posts from the last 7 days",
+     "reply": "free, on each employer's own page",
+     "note": "984 posts from the last 30 days. Read the README."
+    },
+    {
+     "id": "github-2027-ai-college-jobs",
+     "name": "2027 AI and data internships (SpeedyApply)",
+     "url": "https://github.com/speedyapply/2027-AI-College-Jobs",
+     "access": "page",
+     "terms": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies",
+     "terms_note": "Section 7 limits what the information may be used for (no spam, no selling personal data). It does not forbid reading a public list.",
+     "newest": "updated daily, by its own description",
+     "reply": "free, on each employer's own page",
+     "note": "Sorted by company type; also lists new-graduate jobs."
+    }
+   ]
+  },
+  {
+   "group": "student",
+   "id": "research",
+   "name": "Paid research",
+   "places": [
+    {
+     "id": "doe-suli",
+     "name": "US national labs, SULI and CCI paid internships",
+     "url": "https://science.osti.gov/wdts/suli",
+     "access": "page",
+     "terms": "https://science.osti.gov/wdts/suli/How-to-Apply",
+     "terms_note": "US government information page; nothing against automated reading on the pages read.",
+     "newest": "open now, closes 2027-01-06 17:00 US Eastern",
+     "reply": "free account; the pages read mention no fee",
+     "note": "Summer 2027. Needs transcripts and two recommendation letters. Asks for citizenship status."
+    },
+    {
+     "id": "nsf-reu",
+     "name": "NSF REU sites (paid summer research)",
+     "url": "https://www.nsf.gov/funding/initiatives/reu/search",
+     "access": "handover",
+     "terms": "https://www.nsf.gov/funding/initiatives/reu/students",
+     "terms_note": "The search page's robots rules block automated tools. The student page explaining it can be read.",
+     "newest": "most deadlines are January to March",
+     "reply": "the page read mentions no fee; apply to each site directly",
+     "note": "US citizens, nationals and permanent residents only."
+    }
+   ]
+  },
+  {
+   "group": "student",
+   "id": "marketing-media",
+   "name": "Marketing, media and design internships",
+   "places": [
+    {
+     "id": "himalayas",
+     "name": "Himalayas (remote jobs and contracts)",
+     "url": "https://himalayas.app/jobs",
+     "access": "api",
+     "terms": "https://himalayas.app/terms",
+     "terms_note": "Clause 30A allows an AI assistant acting for one person, and the public API. Name Himalayas and link to its page; no bulk copying.",
+     "newest": "2026-12-21",
+     "query": "https://himalayas.app/jobs/api/search?sort=recent&employment_type=Intern&q=marketing",
+     "reply": "free, on the employer's own form through Himalayas' link",
+     "note": "Dates are the last update, not always the first post. Check the country limits of each job. 447 found. Skip programmes that charge the student to take part."
+    }
+   ]
+  },
+  {
+   "group": "student",
+   "id": "government",
+   "name": "Government internships",
+   "places": [
+    {
+     "id": "usajobs",
+     "name": "USAJOBS internships and early career",
+     "url": "https://www.usajobs.gov/",
+     "access": "page",
+     "terms": "https://developer.usajobs.gov/guides/terms-of-service",
+     "terms_note": "Public announcement data may be copied, analyzed and reused; do not claim an application was sent.",
+     "newest": "2027 Junior Fellows, Library of Congress: accepting applications on 2026-12-22",
+     "example": "https://usajobs.gov/job/894643100",
+     "reply": "free account to apply",
+     "note": "The search pages showed an AI no results, so the person searches and the AI reads single announcements. Most posts need US citizenship."
+    }
+   ]
+  },
+  {
+   "group": "student",
+   "id": "environment",
+   "name": "Environment and field work",
+   "places": [
+    {
+     "id": "tamu-natural-resources",
+     "name": "Texas A&M Natural Resources Job Board",
+     "url": "https://jobs.rwfm.tamu.edu/search/",
+     "access": "page",
+     "terms": "https://jobs.rwfm.tamu.edu/posting-guidelines-faqs",
+     "terms_note": "The guidelines say nothing about automated access; no separate terms page was found.",
+     "newest": "2026-12-17",
+     "reply": "free, as each posting says",
+     "note": "973 postings. Every posting shows a closing date. Mostly seasonal field work in the US."
+    }
+   ]
+  }
+ ],
+ "left_out": [
+  {
+   "name": "Remotive",
+   "url": "https://remotive.com",
+   "terms": "https://remotive.com/terms-of-use",
+   "why": "Terms forbid automated access without written permission, and the full list is for paying members."
+  },
+  {
+   "name": "We Work Remotely",
+   "url": "https://weworkremotely.com",
+   "terms": "https://weworkremotely.com/api-terms-and-guidelines",
+   "why": "Copying and saving its data is forbidden outside its API; some job-seeker features are paid."
+  },
+  {
+   "name": "Webflow community hiring board",
+   "url": "",
+   "terms": "",
+   "why": "No posts."
+  },
+  {
+   "name": "Hacker News freelance thread",
+   "url": "",
+   "terms": "https://www.ycombinator.com/legal",
+   "why": "Only people looking for work, and automated access is forbidden."
+  },
+  {
+   "name": "The Quest Board (art)",
+   "url": "https://www.thequestboard.co/",
+   "terms": "",
+   "why": "Copies posts from Reddit; no terms or dates could be read."
+  },
+  {
+   "name": "DeviantArt job offers",
+   "url": "https://www.deviantart.com/forum/jobs/offers",
+   "terms": "",
+   "why": "No titles or dates could be read."
+  },
+  {
+   "name": "ArtRabbit commissions",
+   "url": "https://www.artrabbit.com/artist-opportunities?type=Commission",
+   "terms": "https://www.artrabbit.com/about/terms",
+   "why": "Terms forbid copying its content; entry fees are not shown."
+  },
+  {
+   "name": "Arbeitnow",
+   "url": "https://www.arbeitnow.com",
+   "terms": "https://www.arbeitnow.com/blog/job-board-api",
+   "why": "Mostly Germany; the owner asks commercial users for a monthly fee."
+  },
+  {
+   "name": "vanshb03/New-Grad-2027 (GitHub)",
+   "url": "https://github.com/vanshb03/New-Grad-2027",
+   "terms": "",
+   "why": "Most posts are from early November or older."
+  },
+  {
+   "name": "Upwork, Fiverr, Freelancer, LinkedIn, Reddit, Craigslist, Indeed",
+   "url": "",
+   "terms": "",
+   "why": "Left out by this project's own rules. Their terms were not read again for this list. Upwork only through its own connector."
+  }
+ ]
+}
