@@ -83,3 +83,10 @@ test('client steps draft only, give no legal verdict and do not sell to quiet cu
 test('only posts that were read and are still open are shown, local first, gigs apart from jobs', () => {
   for (const want of ['A full-time job is not a gig', "Start every search with the person's city", 'a feed or a database entry is not a check', 'never show that post as open or recommend it']) assert.ok(customers.includes(want), want)
 })
+
+// User trial, Dec 22: ChatGPT listed postings it had not opened and answered with 8 sections at once.
+test('job and gig steps go one at a time and show only postings that were read', () => {
+  const jobs = readFileSync(new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/references/jobs.md', import.meta.url), 'utf8')
+  for (const text of [jobs, customers]) assert.ok(text.includes('**One step per message.**') && text.includes('Never estimate what they will earn'))
+  assert.ok(jobs.includes('3. **Openings.** Open every posting before you show it') && jobs.includes('is only a candidate'))
+})
