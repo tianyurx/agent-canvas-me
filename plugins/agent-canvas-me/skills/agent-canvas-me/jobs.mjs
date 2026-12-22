@@ -16,6 +16,7 @@ node jobs.mjs update ID              the fields to change, on stdin
 node jobs.mjs remove ID
 node jobs.mjs list                   every application, what is due first
 node jobs.mjs background             show the saved background; "background save" with {"text":"...","they_confirmed":true} on stdin; "background remove"
+node jobs.mjs card                   every saved progress card; "card save" with {"route":"job|gigs|shop|hire","goal","done":[],"next","waiting","facts","guesses","they_agreed":true} on stdin; "card remove ROUTE"
 node jobs.mjs new                    {"links":["https://..."]} on stdin: prints only the links not shown before, and remembers them
 node jobs.mjs remind OUT [--force]   a calendar file (OUT.ics) with every dated next step`
 
@@ -201,6 +202,38 @@ export const background = {
   remove: () => rmSync(file('background.txt'), {force: true}),
 }
 
+// One short progress card per route, so a long or new chat finds its way back to the goal. It records no permission.
+const ROUTES = ['job', 'gigs', 'shop', 'hire']
+export const card = {
+  read() {
+    const path = file('progress-cards.json')
+    if (!existsSync(path)) return {}
+    let cards
+    try { cards = JSON.parse(readFileSync(path, 'utf8')) } catch { fail(`${path} can't be read. Nothing was changed.`) }
+    return cards && typeof cards === 'object' && !Array.isArray(cards) ? cards : fail(`${path} is not a set of cards. Nothing was changed.`)
+  },
+  save(input, today = new Date().toLocaleDateString('sv')) {
+    if (!ROUTES.includes(input?.route)) fail(`"route" must be one of: ${ROUTES.join(', ')}.`)
+    if (input.they_agreed !== true) fail('Ask once whether they want the card kept on this computer. Save it with "they_agreed":true only after a yes.')
+    const line = (v, name) => {
+      const text = String(v ?? '').replace(/\s+/g, ' ').trim()
+      return text.length > 300 ? fail(`"${name}" is too long. Keep each line under 300 characters.`) : text
+    }
+    const done = list(input.done, 'done').map((v) => line(v, 'done')).filter(Boolean)
+    if (done.length > 10) fail('"done" has more than 10 lines. Merge the older ones.')
+    const made = {goal: line(input.goal, 'goal'), done, next: line(input.next, 'next'), waiting: line(input.waiting, 'waiting'), facts: line(input.facts, 'facts'), guesses: line(input.guesses, 'guesses'), updated: today}
+    if (!made.goal || !made.next) fail('"goal" and "next" are needed.')
+    write(file('progress-cards.json'), JSON.stringify({...card.read(), [input.route]: made}, null, 1) + '\n')
+    return made
+  },
+  remove(route) {
+    const cards = card.read()
+    if (!ROUTES.includes(route) || !cards[route]) fail(`No card is saved for "${route}".`)
+    delete cards[route]
+    write(file('progress-cards.json'), JSON.stringify(cards, null, 1) + '\n')
+  },
+}
+
 // For a repeated search: which links has this person not been shown yet?
 export function onlyNew(links) {
   const path = file('job-links-shown.json')
@@ -305,6 +338,11 @@ function main([cmd, arg, ...rest]) {
   else if (cmd === 'background' && !arg) console.log(background.read() || 'No background is saved on this computer.')
   else if (cmd === 'background' && arg === 'save') { background.save(stdin()); console.log(`Saved on this computer: ${background.path()}`) }
   else if (cmd === 'background' && arg === 'remove') { background.remove(); console.log('Removed.') }
+  else if (cmd === 'card' && !arg) {
+    const cards = card.read()
+    console.log(Object.keys(cards).length ? JSON.stringify(cards, null, 1) : 'No progress card is saved on this computer.')
+  } else if (cmd === 'card' && arg === 'save') { console.log(JSON.stringify(card.save(stdin()), null, 1)); console.log('NEXT: go on with "next". A card is a note, not permission to send, publish, order or pay.') }
+  else if (cmd === 'card' && arg === 'remove') { card.remove(rest[0]); console.log('Removed.') }
   else if (cmd === 'new') console.log(JSON.stringify({new_links: onlyNew(stdin().links)}))
   else if (cmd === 'remind' && arg && !arg.startsWith('--')) {
     const rows = track.list().filter((r) => r.next_date), out = resolve(arg.replace(/\.ics$/i, '') + '.ics')
