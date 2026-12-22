@@ -25,7 +25,7 @@ Click a clip for the full video. Recorded on a test copy of Me with simulated pa
 
 | Folder | What it is |
 | --- | --- |
-| [`plugins/agent-canvas-me`](plugins/agent-canvas-me) | Plugin for Codex and Claude Code that lets a creator draft their page, answer inquiries, send quotes and deliver orders from the chat. Every send waits for the creator's yes. |
+| [`plugins/agent-canvas-me`](plugins/agent-canvas-me) | Plugin for Claude, Claude Code and Codex: find a job, find gigs, open and run a small shop, or hire someone, from the chat. Everything is a draft until the person says yes. |
 | [`me-mcp`](me-mcp) | `server.json` for the buyer MCP server `https://canvas.playrill.app/me/mcp`, published to the [official MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.tianyurx/agent-canvas-me`. |
 | [`.github/workflows/publish-me-mcp.yml`](.github/workflows/publish-me-mcp.yml) | Publishes `me-mcp/server.json` to the MCP Registry with GitHub OIDC, no secrets. |
 
@@ -41,14 +41,15 @@ No sign-in is needed to search and order. Your assistant can search services, re
 
 Guide for AI apps: https://canvas.playrill.app/me/ai/
 
-## For creators: install the plugin
+## Install the plugin: jobs, gigs, your own shop, hiring
 
-Ask your chat to do it, or run:
+Ask your chat to do it, or:
 
+- Claude on the web or desktop (then also in chats on the phone): Customize > Plugins > Add > Add marketplace, and enter `https://github.com/tianyurx/agent-canvas-me`
 - Codex: `codex plugin marketplace add tianyurx/agent-canvas-me`, then `codex plugin add agent-canvas-me@agent-canvas-me`
 - Claude Code: `claude plugin marketplace add tianyurx/agent-canvas-me`, then `claude plugin install agent-canvas-me@agent-canvas-me`
 
-Then say "make my Agent Canvas Me page". The plugin needs Node 18 or later and no API key. It talks only to canvas.playrill.app, and its access key stays on your computer. See the [plugin README](plugins/agent-canvas-me/README.md) for exactly what it runs, sends and stores.
+Then say "help me find a job", "what paid work could I do?", "open a small shop for me" or "I need someone to do this". In chats without a command line it works with text and links; its scripts need Node 18 or later and no API key. The scripts contact canvas.playrill.app and, to check whether a post is still open, the public job data of five job services. The access key for your shop stays on your computer. See the [plugin README](plugins/agent-canvas-me/README.md) for exactly what it runs, sends and stores.
 
 Other AI apps (for example Antigravity or Gemini CLI) can use the skill folder [`plugins/agent-canvas-me/skills/agent-canvas-me`](plugins/agent-canvas-me/skills/agent-canvas-me) directly.
 
@@ -91,7 +92,7 @@ Licensed under [Apache-2.0](LICENSE).
 
 | 目录 | 内容 |
 | --- | --- |
-| [`plugins/agent-canvas-me`](plugins/agent-canvas-me) | Codex 和 Claude Code 插件：创作者在对话里起草主页、回复咨询、发报价、交付订单，每次发送都要创作者确认。 |
+| [`plugins/agent-canvas-me`](plugins/agent-canvas-me) | Claude、Claude Code 和 Codex 插件：在对话里找工作、接活、开小店并经营，或雇人做事。你确认之前都只是草稿。 |
 | [`me-mcp`](me-mcp) | 买家 MCP 服务 `https://canvas.playrill.app/me/mcp` 的 `server.json`，以 `io.github.tianyurx/agent-canvas-me` 登记在[官方 MCP 注册表](https://registry.modelcontextprotocol.io)。 |
 | [`.github/workflows/publish-me-mcp.yml`](.github/workflows/publish-me-mcp.yml) | 用 GitHub OIDC 把 `me-mcp/server.json` 发布到 MCP 注册表，不需要密钥。 |
 
@@ -107,14 +108,15 @@ https://canvas.playrill.app/me/mcp
 
 给 AI 应用的说明：https://canvas.playrill.app/me/ai/
 
-### 创作者：安装插件
+### 安装插件：找工作、接活、开小店、雇人
 
-让你的 AI 帮你装，或者运行：
+让你的 AI 帮你装，或者：
 
+- Claude 网页版或电脑版（装好后手机对话里也能用）：Customize > Plugins > Add > Add marketplace，填 `https://github.com/tianyurx/agent-canvas-me`
 - Codex：`codex plugin marketplace add tianyurx/agent-canvas-me`，再 `codex plugin add agent-canvas-me@agent-canvas-me`
 - Claude Code：`claude plugin marketplace add tianyurx/agent-canvas-me`，再 `claude plugin install agent-canvas-me@agent-canvas-me`
 
-然后说「帮我做 Agent Canvas Me 主页」。插件需要 Node 18 以上，不需要 API key，只连接 canvas.playrill.app，访问密钥只存在你自己的电脑上。它具体运行什么、发送什么、保存什么，见[插件说明](plugins/agent-canvas-me/README.md)。
+然后说「帮我找工作」「我能接什么活？」「帮我开个小店」或「我想找人做这件事」。在没有命令行的对话里，它用文字和链接完成；脚本需要 Node 18 以上，不需要 API key。脚本连接 canvas.playrill.app，以及五家招聘服务的公开职位数据（只用来检查帖子是否还开放）。小店的访问密钥只存在你自己的电脑上。它具体运行什么、发送什么、保存什么，见[插件说明](plugins/agent-canvas-me/README.md)。
 
 其他 AI 应用（例如 Antigravity、Gemini CLI）可以直接使用技能目录 [`plugins/agent-canvas-me/skills/agent-canvas-me`](plugins/agent-canvas-me/skills/agent-canvas-me)。
 

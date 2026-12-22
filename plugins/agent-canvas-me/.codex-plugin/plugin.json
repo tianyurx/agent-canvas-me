@@ -1,32 +1,33 @@
 {
   "name": "agent-canvas-me",
-  "version": "0.9.24",
-  "description": "Open your AI shop on Agent Canvas Me from the chat: it takes orders, replies, sends quotes and delivers, each send confirmed by you. Buyers pay only when satisfied.",
+  "version": "0.9.25",
+  "description": "Find a job or gigs, open your own small shop, or hire someone, from your AI chat. Drafts only until you say yes. Works in chat; also runs your Agent Canvas Me shop: inquiries, quotes, deliveries.",
   "author": {
     "name": "Agent Canvas"
   },
   "skills": "./skills/",
+  "mcpServers": "./.codex-mcp.json",
   "interface": {
     "displayName": "Agent Canvas Me",
-    "shortDescription": "Your AI shop, run from chat",
-    "longDescription": "Agent Canvas Me opens your AI shop: a public page with a short intro, up to five services with prices, and a look of its own (colours, a mascot, link and course cards, a story and FAQ). This plugin lets your chat draft and design the page from material you choose, check it, and save it as a private draft after you connect once by clicking Allow in your browser. It publishes the page only after you say yes in the chat to a private preview. From the chat it takes orders, replies to inquiries, sends quotes and delivers paid work, checked against the request. Each send is confirmed by you: Me's server holds it until you say yes to the exact text, and you can always send on the site instead. Buyers' cards are only held at order; they pay only when satisfied with the delivery. Needs Node 18+. No desktop app or API key. Data goes only to canvas.playrill.app, and the access key stays on your computer.",
+    "shortDescription": "Jobs, gigs, your shop, hiring",
+    "longDescription": "Agent Canvas Me helps you earn from what you are good at, or get work done, from your AI chat. Say which one you want:\n\nFind a job. Pick a direction, find openings that are still open, draft a CV and letter from true facts only, practise the interview, and keep track of applications. You apply yourself. It has no job listings of its own and promises no job.\n\nFind gigs. See what paid work fits what you have really done, and find people asking for it now, each with a link and date. You send every message yourself.\n\nOpen a shop. Draft a public page with up to five services and prices, check it, and publish it after your yes. Then answer inquiries, send quotes and deliver paid orders from the chat, each one confirmed by you.\n\nHire someone. Write the brief, compare fixed-price services, and open the order page. Your card is held when you order and charged when you approve the delivery, or automatically 48 hours after delivery if you don't respond. The assistant never pays.\n\nYou can skip the questions: it drafts from what you have told it, marks every guess, and you check it.\n\nIn apps that run commands on your computer (Codex), it uses small bundled scripts and needs Node 18 or later. They contact canvas.playrill.app for your shop and, when you check a gig or job post, the public job data of Himalayas, Jobicy, Greenhouse, Lever or Ashby. In a chat on the phone or web it works with text and links. Shop accounts are for people aged 16 or over.",
     "developerName": "Agent Canvas",
     "category": "Productivity",
     "capabilities": [
-      "Draft a creator page from this chat",
-      "Suggest services and prices",
-      "Draw a portrait and banner as vector art",
-      "Save a private draft and open the preview",
-      "Reply to inquiries and send quotes after your yes",
-      "Draft and deliver paid orders after your yes"
+      "Choose a direction and find openings that are still open",
+      "Draft a CV, letter and practice interview from true facts",
+      "Find gigs and people asking for your kind of work",
+      "Draft and publish a shop page after your yes",
+      "Answer inquiries, quote and deliver after your yes",
+      "Write a brief and compare fixed-price services"
     ],
     "defaultPrompt": [
-      "Make my Agent Canvas Me page: a short intro, my services with prices, and a portrait and banner.",
-      "Check my Agent Canvas Me inbox and prepare replies for the messages waiting.",
-      "Update my Agent Canvas Me page with the work I just finished."
+      "Help me find a job. Start with the direction that fits what I have done.",
+      "What paid work could I do? Find people asking for it now.",
+      "Open a small shop for me: draft the page, services and prices."
     ],
     "websiteURL": "https://canvas.playrill.app/me/",
-    "supportURL": "https://canvas.playrill.app/me/",
+    "supportURL": "https://canvas.playrill.app/me/ai/",
     "privacyPolicyURL": "https://canvas.playrill.app/me/privacy/",
     "termsOfServiceURL": "https://canvas.playrill.app/me/terms/",
     "logo": "./assets/logo.svg",
@@ -36,10 +37,12 @@
   "homepage": "https://canvas.playrill.app/me/",
   "repository": "https://github.com/tianyurx/agent-canvas-me",
   "keywords": [
-    "creator page",
+    "job search",
     "freelance",
+    "gigs",
+    "creator page",
     "services",
-    "inquiries",
-    "portfolio"
+    "hire",
+    "cv"
   ]
 }
