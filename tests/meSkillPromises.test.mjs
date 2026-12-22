@@ -126,3 +126,10 @@ test('job and gig steps go one at a time and show only postings that were read',
   for (const text of [jobs, customers]) assert.ok(text.includes('**One step per message.**') && text.includes('Never estimate what they will earn'))
   assert.ok(jobs.includes('3. **Openings.** Open every posting before you show it') && jobs.includes('is only a candidate'))
 })
+
+// James, Dec 22: sellers need company while they improve. One change at a time, and only the creator changes the page.
+test('each finished job ends with a short review that changes nothing by itself', () => {
+  const clients = readFileSync(new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/references/clients.md', import.meta.url), 'utf8')
+  for (const want of ['## 10d.', '**Went well**', '**Change one thing**', '**Not known.**', 'Call it a first guess', 'Never invent feedback', 'only after that yes']) assert.ok(clients.includes(want), want)
+  assert.ok(customers.includes('10d in `clients.md`') && skill.includes('(10d)'))
+})

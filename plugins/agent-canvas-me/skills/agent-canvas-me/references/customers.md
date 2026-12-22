@@ -69,6 +69,6 @@ After the first list, if this app has scheduled tasks, offer to repeat the searc
 
 - Draft a short thank-you that asks what helped and what was missing, and ask whether the work may be shown as a sample.
 - If the finished work leads to an obvious next job, draft one offer for it. No offer if there is none, and never a reward for a good review.
-- After about 5 orders, compare days really spent, change requests and price, and suggest at most one change to the service. The creator decides.
+- Then offer the 2-minute review of that job (10d in `clients.md`): at most one change at a time, and the creator decides.
 
 For customers they had before who went quiet, see 10c in `clients.md`. Where these methods come from: `SOURCES.md`.
