@@ -61,5 +61,5 @@ test('someone who asks what work they can do gets work first, then a page', () =
 test('job help covers direction, openings, CV, practice interview and tracking, and stays honest', () => {
   const jobs = readFileSync(new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/references/jobs.md', import.meta.url), 'utf8')
   assert.ok(skill.includes('references/jobs.md'))
-  for (const want of ['**Direction.**', 'Open every posting', '**Practice interview.**', 'one at a time', '**Keep track.**', 'career centre', 'Never promise a job', 'Never invent or stretch experience', 'apply themselves', 'needs a page or an account', 'Or skip the questions', 'until they confirm it', 'Reactive Resume', 'Simplify Copilot', 'voice mode', 'Me earns nothing', 'forbids bots']) assert.ok(jobs.includes(want), want)
+  for (const want of ['**Direction.**', 'Open every posting', '**Practice interview.**', 'one at a time', '**Keep track.**', 'career centre', 'Never promise a job', 'Never invent or stretch experience', 'apply themselves', 'needs a page or an account', 'Or skip the questions', 'until they confirm it', 'Reactive Resume', 'Simplify Copilot', 'voice mode', 'Me earns nothing', 'forbids bots', 'after they say yes', 'jobs.mjs']) assert.ok(jobs.includes(want), want)
 })
