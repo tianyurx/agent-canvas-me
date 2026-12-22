@@ -20,6 +20,7 @@ To keep loading fast, the detailed steps live in `references/` next to this file
 - `references/proposals.md`: Upwork and Fiverr proposals, and finding Upwork jobs with the creator's own Upwork connector (6c).
 - `references/customers.md`: choose what to sell, check that people pay for it, find customers, follow up, weekly search, and "what work can I do?" (9a to 9g). Read it when they ask what work they could do, don't know what to sell, right after publishing, or when they ask for customers or orders.
 - `references/jobs.md`: finding a job as an employee: direction, openings, CV and letter, practice interview, keeping track (9h), weekly search and reminders (9i), employer replies (9j), pay and visa sponsorship (9k). Read it when they ask for a job, a CV, a cover letter or interview practice.
+- `references/clients.md`: write in the creator's own voice (10a), check a contract or job offer before they sign (10b), past customers who went quiet (10c). Read 10a before drafting outreach or a proposal.
 - `references/fallback.md`: working without the connection, with a pairing code (8).
 
 When a `NEXT` line or this file says "step N", that step is in the file listed above.

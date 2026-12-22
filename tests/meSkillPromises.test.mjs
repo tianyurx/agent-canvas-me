@@ -63,3 +63,23 @@ test('job help covers direction, openings, CV, practice interview and tracking, 
   assert.ok(skill.includes('references/jobs.md'))
   for (const want of ['**Direction.**', 'Open every posting', '**Practice interview.**', 'one at a time', '**Keep track.**', 'career centre', 'Never promise a job', 'Never invent or stretch experience', 'apply themselves', 'needs a page or an account', 'Or skip the questions', 'until they confirm it', 'Reactive Resume', 'Simplify Copilot', 'voice mode', 'Me earns nothing', 'forbids bots', 'after they say yes', 'jobs.mjs', '## 9i. Every week', 'only after a clear yes', 'Send and submit nothing']) assert.ok(jobs.includes(want), want)
 })
+
+// Fable's test, Dec 22: plain searches found only sellers' ads, and list dates were last replies.
+test('leads come from boards where buyers post, each one checked, and closed-to-AI boards handed over', () => {
+  for (const want of ['Go to the boards where buyers post', 'Check every post before you show it', "Hand over, don't open", "don't open it or its posts", 'original post date', 'limits paid work for them', 'older saved copy', 'say where you looked', 'never goes through Me is still a good result']) assert.ok(customers.includes(want), want)
+})
+
+// James, Dec 22: fill the gaps against other job and gig tools (voice, contracts, quiet customers, Upwork flow).
+test('client steps draft only, give no legal verdict and do not sell to quiet customers first', () => {
+  const read = f => readFileSync(new URL(`../plugins/agent-canvas-me/skills/agent-canvas-me/references/${f}`, import.meta.url), 'utf8')
+  const clients = read('clients.md'), proposals = read('proposals.md'), sources = read('SOURCES.md')
+  for (const want of ['never send it', "This isn't legal advice", 'Never say that it is safe to sign', 'Sell nothing and link nothing', 'At most one more message', 'Any reply ends the plan']) assert.ok(clients.includes(want), want)
+  for (const want of ['Look for an invitation', 'answer each screening question separately', 'Connects this job needs and their balance', 'Never confirm or submit', "Don't score, rank"]) assert.ok(proposals.includes(want), want)
+  for (const want of ['Apache License 2.0', 'MIT License', 'career-ops', 'upwork-agent-plugin']) assert.ok(sources.includes(want), want)
+  assert.ok(customers.includes('post-check.mjs'))
+})
+
+// Fable's test, Dec 22 09:33Z: an expired post was shown first, and a full-time job was listed among gigs.
+test('only posts that were read and are still open are shown, local first, gigs apart from jobs', () => {
+  for (const want of ['A full-time job is not a gig', "Start every search with the person's city", 'a feed or a database entry is not a check', 'never show that post as open or recommend it']) assert.ok(customers.includes(want), want)
+})
