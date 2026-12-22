@@ -56,3 +56,10 @@ test('someone who asks what work they can do gets work first, then a page', () =
   assert.ok(skill.includes('Exception: if they ask what work they could do'))
   for (const want of ['Already asked for', 'Not asked for yet', 'nobody has asked', 'never private individuals', 'Never promise work or income']) assert.ok(customers.includes(want), want)
 })
+
+// James, Dec 22: the easy parts of career advice (direction, practice interview, tracking) are in the job steps.
+test('job help covers direction, openings, CV, practice interview and tracking, and stays honest', () => {
+  const jobs = readFileSync(new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/references/jobs.md', import.meta.url), 'utf8')
+  assert.ok(skill.includes('references/jobs.md'))
+  for (const want of ['**Direction.**', 'Open every posting', '**Practice interview.**', 'one at a time', '**Keep track.**', 'career centre', 'Never promise a job', 'Never invent or stretch experience', 'apply themselves', 'needs a page or an account']) assert.ok(jobs.includes(want), want)
+})
