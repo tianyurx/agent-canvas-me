@@ -71,3 +71,8 @@ test('client steps draft only, give no legal verdict and do not sell to quiet cu
   for (const want of ['Apache License 2.0', 'MIT License', 'career-ops', 'upwork-agent-plugin']) assert.ok(sources.includes(want), want)
   assert.ok(customers.includes('post-check.mjs'))
 })
+
+// Fable's test, Dec 22 09:33Z: an expired post was shown first, and a full-time job was listed among gigs.
+test('only posts that were read and are still open are shown, local first, gigs apart from jobs', () => {
+  for (const want of ['A full-time job is not a gig', "Start every search with the person's city", 'a feed or a database entry is not a check', 'never show that post as open or recommend it']) assert.ok(customers.includes(want), want)
+})

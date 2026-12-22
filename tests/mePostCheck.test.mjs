@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {checkPost, where} from '../plugins/agent-canvas-me/skills/agent-canvas-me/post-check.mjs'
+import {checkPost, notice, where} from '../plugins/agent-canvas-me/skills/agent-canvas-me/post-check.mjs'
 
 const real = globalThis.fetch
 let asked = []
@@ -69,4 +69,15 @@ test('the list has 5 kinds of work for each group, and every place names its ter
     if (p.access === 'api') assert.ok(p.query.startsWith('https://'), p.name)
   }
   assert.equal(where('translation')[0].id, 'translation')
+})
+
+test('a notice on the page means closed, even when the feed still lists it', async () => {
+  for (const t of ['This job is expired or filled.', 'The position has been filled', 'Sorry, this listing is no longer available.', 'We are no longer accepting applications for this role.',
+    'Applications are now closed', 'Job expired', '该职位已关闭', 'This posting may have expired or been filled']) assert.ok(notice('Apply now\n' + t + '\nDeadline Dec 23'), t)
+  for (const t of ['Open until filled.', 'We will close this post when the position is filled.', 'Forms must be filled out in full.', 'If the position has been filled we will tell you.',
+    'You will work closely with a closed group of clients.', 'This position is not yet filled.', '']) assert.equal(notice(t), null, t)
+  answer({'https://himalayas.app/jobs/api/companies/acme/jobs/a': [200, {job: {title: 'Intern'}}]})
+  const link = 'https://himalayas.app/companies/acme/jobs/a'
+  assert.equal((await checkPost(link, 'A great role.')).status, 'open')
+  assert.equal((await checkPost(link, 'This job is expired or filled.')).status, 'closed')
 })

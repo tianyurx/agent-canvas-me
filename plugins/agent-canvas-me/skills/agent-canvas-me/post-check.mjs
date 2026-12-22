@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Is this post still open, and when was it posted? Node 18+, no dependencies, no account.
 //   node post-check.mjs <link> [<link> ...]   check up to 10 posts
+//   node post-check.mjs read <link> < page.txt   the same, plus the page's own text: "expired or filled" means closed
 //   node post-check.mjs where [group or kind]  places where buyers and employers post (places.json)
 //
 // It asks only public job APIs, at fixed addresses built from the link, and follows no redirects. Sites whose
@@ -89,7 +90,31 @@ const SOURCES = [
   }},
 ]
 
-export async function checkPost(link) {
+// A page can still show its apply button, or a feed still list it, after the post is over: the notice on the page wins.
+const THING = '(?:job|position|posting|post|listing|role|opening|vacancy|project|internship|advert(?:isement)?|request|ad)'
+const OVER = '(?:expired|filled|closed|unavailable|no longer (?:available|active|open|accepting)|not accepting)'
+const NOTICE = new RegExp(`\\b${THING}s?\\b[^.!?\\n]{0,40}?\\b(?:has|have|is|are|was|may)\\b[^.!?\\n]{0,20}?\\b${OVER}\\b` +
+  `|\\b(?:expired or filled|filled or expired|no longer accepting (?:applications|applicants|proposals|bids)` +
+  `|applications? (?:are|is|have|has)(?: now| been)* closed|${THING} (?:expired|filled|closed))\\b` +
+  '|(?:职位|岗位|招聘|项目|申请)(?:已经?)(?:关闭|过期|招满|结束|截止|下线)|停止招聘', 'i')
+const NOT_YET = /\b(?:if|until|till|when|once|before|unless|not (?:yet )?(?:expired|filled|closed))\b/i
+
+/** The sentence on a page that says the post is over, or null. */
+export function notice(text) {
+  for (const part of String(text || '').slice(0, 200000).split(/(?<=[.!?。！？])\s*|\n+/)) {
+    const m = NOTICE.exec(part)
+    if (m && !NOT_YET.test(part)) return part.slice(Math.max(0, m.index - 60), m.index + m[0].length + 60).trim()
+  }
+  return null
+}
+
+/** pageText: what the page itself says, when you opened it or the person pasted it. */
+export async function checkPost(link, pageText = '') {
+  const out = await check(link), said = notice(pageText)
+  return said ? {...out, status: 'closed', said, note: "The page itself says the post is over. Don't show it as open."} : out
+}
+
+async function check(link) {
   let u
   try { u = new URL(link) } catch { return {link, ...unsure('This is not a full link.')} }
   if (u.protocol !== 'https:' && u.protocol !== 'http:') return {link, ...unsure('This is not a web link.')}
@@ -109,11 +134,15 @@ export function where(word = '') {
 }
 
 async function main([first, ...rest]) {
-  if (!first) { console.error('Usage: node post-check.mjs <link> [...] | where [group or kind]'); process.exit(2) }
+  if (!first) { console.error('Usage: node post-check.mjs <link> [...] | read <link> < page.txt | where [group or kind]'); process.exit(2) }
   if (first === 'where') {
     const kinds = where(rest.join(' '))
     if (!kinds.length) console.log('No match. Kinds: ' + PLACES.kinds.map(k => k.id).join(', '))
     else console.log(JSON.stringify({checked: PLACES.checked, access: PLACES.access, kinds}, null, 1))
+    return
+  }
+  if (first === 'read') {
+    console.log(JSON.stringify(await checkPost(rest[0] || '', readFileSync(0, 'utf8'))))
     return
   }
   const links = [first, ...rest].slice(0, 10)
