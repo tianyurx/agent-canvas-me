@@ -6,7 +6,7 @@ import {join, parse} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createServer} from 'node:http'
 import {spawn} from 'node:child_process'
-import {measure, priceFor, activeMinutes, quoteStats, orderTotals} from '../plugins/agent-canvas-me/skills/agent-canvas-me/usage.mjs'
+import {measure, quoteStats, orderTotals} from '../plugins/agent-canvas-me/skills/agent-canvas-me/usage.mjs'
 
 const ME = fileURLToPath(new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/me.mjs', import.meta.url))
 // The folder the script is started in: / here, the drive root on Windows.
@@ -15,6 +15,7 @@ const T0 = Math.floor(Date.now() / 60000) * 60000 - 2 * 3600000 // files are wri
 const at = (min) => new Date(T0 + min * 60000).toISOString()
 const lines = (rows) => rows.map((r) => JSON.stringify(r)).join('\n') + '\n'
 
+// Chat logs that exist on the computer and must have no effect.
 function fixture(cwd) {
   const home = mkdtempSync(join(tmpdir(), 'me-usage-'))
   const day = join(home, '.codex', 'sessions', '2026', '12', '18')
@@ -47,31 +48,11 @@ function fixture(cwd) {
   return home
 }
 
-test('measures only the window, only this folder, counts each Claude request once', () => {
-  const cwd = '/Users/demo/程序开发/orders'
-  const home = fixture(cwd)
-  const m = measure({home, from: T0, to: T0 + 10 * 60000, cwd})
-  assert.equal(m.matched, 'this-folder')
-  assert.deepEqual(m.clients.sort(), ['Claude Code', 'Codex'])
-  // Codex: 21000-1000 input (16000 cached), 1000 output. Claude: 2500 input (2000 cached, 400 written), 300 output.
-  assert.deepEqual(m.tokens, {input: 22500, cached: 18000, cache_write: 400, output: 1300, total: 23800})
-  const codex = ((20000 - 16000) * 5 + 16000 * 0.5 + 1000 * 30) / 1e6
-  const claude = (100 * 4 + 2000 * 0.2 + 400 * 5 + 300 * 20) / 1e6
-  assert.equal(m.est_cost_usd, Math.round((codex + claude) * 100) / 100)
-  assert.equal(m.minutes, 10)
-  assert.equal(m.active_minutes, 7) // 1→2→4→5→6→8, every gap under five minutes
-  assert.ok(!JSON.stringify(m).includes('secret'))
-  const any = measure({home, from: T0, to: T0 + 10 * 60000, cwd: '/not/used'})
-  assert.equal(any.matched, 'any')
-  assert.equal(any.chats, 3)
-})
-
-test('prices pick the most specific model and unknown models stay unpriced', () => {
-  assert.equal(priceFor('gpt-5.4-mini').out, 4.5)
-  assert.equal(priceFor('gpt-5.4').out, 7.5)
-  assert.equal(priceFor('claude-opus-5-5[1m]').in, 4)
-  assert.equal(priceFor('some-new-model'), null)
-  assert.equal(activeMinutes([0, 60000, 60000 + 20 * 60000]), 1)
+test('measures time with its own clock and reads no chat logs', () => {
+  assert.deepEqual(measure({from: T0, to: T0 + 10 * 60000}), {minutes: 10})
+  // Directory rules bar plugins from reading chat history; keep the shipped code free of it.
+  for (const name of ['usage.mjs', 'me.mjs', 'jobs.mjs', 'post-check.mjs', 'check.mjs', 'sync.mjs'])
+    assert.doesNotMatch(readFileSync(new URL(name, new URL('../plugins/agent-canvas-me/skills/agent-canvas-me/', import.meta.url)), 'utf8'), /\.codex|\.claude|sessions'|jsonl/, name)
 })
 
 test('quote figures per service, with a reference price once a rate is given', () => {
@@ -125,7 +106,7 @@ test('asks for consent, then the delivery draft stops the clock and sends number
   try {
     const first = await run(['start', id], ctx)
     assert.equal(first.code, 5, first.err)
-    assert.match(first.err, /never the chat text/)
+    assert.match(first.err, /read no chat logs/)
     assert.equal((await run(['track-consent', 'yes'], ctx)).code, 0)
     const started = await run(['start', id], ctx)
     assert.match(started.out, /Clock started for this order \(SEO audit\)/)
@@ -134,6 +115,8 @@ test('asks for consent, then the delivery draft stops the clock and sends number
     assert.match(draft.out, /Tracked this round/)
     assert.match(draft.out, /saved on the order/)
     const sent = posted.find((p) => p.url.endsWith('/usage/')).body
+    assert.equal(sent.tokens, null)
+    assert.deepEqual(sent.models, [])
     assert.deepEqual(Object.keys(sent).sort(), ['active_minutes', 'clients', 'est_cost_usd', 'minutes', 'models', 'prices_as_of', 'rounds', 'tokens'])
     const ledger = JSON.parse(readFileSync(join(config, 'usage-local.json'), 'utf8'))
     assert.equal(ledger.orders[id].service, 'SEO audit')
