@@ -9,6 +9,7 @@ import {dirname, join, resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 
 const HELP = `node jobs.mjs layout OUT [--force]   CV or letter as JSON on stdin; writes OUT.html, and OUT.pdf if Chrome, Edge or Chromium is installed
+node jobs.mjs fit                    {"posting":"full text","requirements":[{"need":"exact words from the posting","evidence":"exact words from the background, or empty"}]} on stdin
 node jobs.mjs add                    {"employer","title","link","applied":"YYYY-MM-DD","status","next","next_date":"YYYY-MM-DD","note"} on stdin
 node jobs.mjs update ID              the fields to change, on stdin
 node jobs.mjs remove ID
@@ -62,6 +63,23 @@ export function unconfirmed(d, background, posting = '') {
     }
   }
   return [...new Set(missing)]
+}
+
+// Which of a posting's requirements does the confirmed background show? The AI pairs them up; this checks that both quotes
+// are real, so a requirement can't be made up and a match can't rest on something the person never said.
+export function fit(posting, requirements, facts) {
+  const rows = list(requirements, 'requirements')
+  if (!squash(posting)) fail('"posting" is empty. Paste the full text of the posting.')
+  if (!rows.length) fail('"requirements" is empty.')
+  const out = {shown: [], not_shown: []}
+  for (const row of rows) {
+    const need = String(row?.need ?? '').trim(), evidence = String(row?.evidence ?? '').trim()
+    if (!squash(need) || !has(posting, need)) fail(`Not in the posting: "${need}". Copy each requirement word for word.`)
+    if (!evidence) out.not_shown.push(need)
+    else if (!squash(evidence) || !has(facts, evidence)) fail(`Not in the confirmed background: "${evidence}". Copy the words that show it, or leave "evidence" empty.`)
+    else out.shown.push({need, evidence})
+  }
+  return out
 }
 
 // CV: {lang, paper, name, headline, contacts[], summary, sections:[{heading, text, items:[{title, org, place, dates, text, bullets[]}], bullets[]}]}
@@ -233,6 +251,11 @@ function main([cmd, arg, ...rest]) {
     const made = layout(d, arg, rest.includes('--force'))
     console.log(made.pdf ? `PDF: ${made.pdf}\nWeb page: ${made.html}\nNEXT: names, numbers and contacts match the confirmed background. Wording can't be checked by a script: read each sentence against it yourself, look at the PDF, then ask them to check it before they send it.`
       : `Web page: ${made.html}\nNEXT: no PDF was made. They open the page in a browser and choose Print, then Save as PDF. Names, numbers and contacts match the confirmed background; read each sentence against it yourself.`)
+  } else if (cmd === 'fit') {
+    const d = stdin(), facts = background.read() || String(d?.background ?? '')
+    if (!facts.trim()) fail('There is no confirmed background to compare with. Show them their background first, then save it or pass it as "background" in this JSON.')
+    console.log(JSON.stringify(fit(d.posting, d.requirements, facts), null, 1))
+    console.log('NEXT: "not_shown" means the background does not say it, not that they lack it. Ask about the must-haves. Judge yourself whether each piece of evidence really meets its requirement.')
   } else if (cmd === 'add') console.log(JSON.stringify(track.add(stdin())))
   else if (cmd === 'update') console.log(JSON.stringify(track.update(arg, stdin())))
   else if (cmd === 'remove') console.log(JSON.stringify(track.remove(arg)))

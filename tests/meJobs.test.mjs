@@ -115,3 +115,17 @@ test('the application list adds, updates, sorts what is due first and removes', 
   assert.match(add({employer: 'X', title: 'Y'}).err, /Nothing was changed/)
   assert.equal(readFileSync(file, 'utf8'), '{broken')
 })
+
+test('fit lists what the background does not show and accepts only real quotes', (t) => {
+  const dir = temp(t)
+  const ask = (requirements, more = {}) => run(dir, ['fit'], {posting: 'You need: Airtable experience. A forklift licence. 会说中文。', requirements, background: 'Built an Airtable base. 母语是中文。', ...more})
+  const ok = ask([{need: 'Airtable experience', evidence: 'Built an Airtable base'}, {need: 'forklift licence', evidence: ''}, {need: '会说中文', evidence: '母语是中文'}])
+  assert.equal(ok.code, 0, ok.err)
+  const got = JSON.parse(ok.out.slice(0, ok.out.indexOf('NEXT:')))
+  assert.deepEqual(got.not_shown, ['forklift licence'])
+  assert.equal(got.shown.length, 2)
+  assert.match(ask([{need: 'PhD', evidence: ''}]).err, /Not in the posting/)
+  assert.match(ask([{need: 'forklift licence', evidence: 'drove a forklift'}]).err, /Not in the confirmed background/)
+  assert.match(ask([{need: 'forklift licence', evidence: '...'}]).err, /Not in the confirmed background/)
+  assert.match(ask([{need: 'Airtable experience'}], {background: ''}).err, /no confirmed background/)
+})
