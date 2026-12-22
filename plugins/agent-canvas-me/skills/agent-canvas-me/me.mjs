@@ -167,7 +167,8 @@ async function setLive(mode) {
   if (r.status === 409) die(r.data.message || 'The draft changed a moment ago. Run preview, show the creator the new version, and ask again.')
   if (r.status === 403) die('This connection may not publish (a custom agent or an official persona). The creator publishes in the studio.')
   if (r.status !== 200) die(`Not ${mode}ed (${r.status}${r.data.error ? ': ' + r.data.error : ''}).`)
-  out(mode === 'publish' ? `Published. Public link: ${r.data.links.public} (version ${r.data.version}; every earlier version stays in History: ${r.data.links.history})\nNEXT: run status and act on its NEXT line (for example payouts, which are set up on the Orders page, not on My page).` : `Withdrawn. Visitors no longer see the page. The draft and History are kept: ${r.data.links.history}`)
+  const asked = mode === 'publish' && Array.isArray(r.data.customers?.on_me) ? r.data.customers.on_me : []
+  out(mode === 'publish' ? `Published. Public link: ${r.data.links.public} (version ${r.data.version}; every earlier version stays in History: ${r.data.links.history})${asked.length ? '\nPeople who asked Me for this kind of work in the last 30 days: ' + asked.map((x) => `${x.title}: ${x.requests_30d}`).join('; ') : ''}\nNEXT: run status and act on its NEXT line (for example payouts, which are set up on the Orders page, not on My page). In the same message, offer to look for up to 5 possible customers on the public web (9c in references/customers.md); search only after a yes, and send nothing.` : `Withdrawn. Visitors no longer see the page. The draft and History are kept: ${r.data.links.history}`)
 }
 
 // Chat-confirm, held by the server: the first call returns a preview and a one-time confirm id;
