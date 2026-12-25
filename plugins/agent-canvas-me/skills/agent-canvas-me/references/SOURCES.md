@@ -7,4 +7,6 @@ These steps were rewritten for Agent Canvas Me from the open-source work below. 
 - **career-ops** (MIT License, Copyright (c) Santiago Fernández de Valderrama, github.com/santifer/career-ops): the rule in `post-check.mjs` that a post is "closed" only on a definite sign. The code is ours.
 - **delta-engage** (MIT License, github.com/newan2001/delta-engage): telling buyers from peers in `customers.md`.
 
+The bot in `bot.md` is saved in the open Agent Skills format (agentskills.io/specification). No code or text was copied from other projects for it.
+
 Full licence texts: Apache License 2.0 at https://www.apache.org/licenses/LICENSE-2.0 (this plugin uses it too, see its `LICENSE` file); the MIT texts are in the two projects named above.
