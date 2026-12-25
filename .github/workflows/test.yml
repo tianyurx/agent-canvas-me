@@ -23,7 +23,8 @@ jobs:
         run: |
           for f in me-mcp/server.json .claude-plugin/marketplace.json .agents/plugins/marketplace.json \
                    plugins/agent-canvas-me/.claude-plugin/plugin.json plugins/agent-canvas-me/.codex-plugin/plugin.json \
-                   plugins/agent-canvas-me/.mcp.json plugins/agent-canvas-me/.codex-mcp.json; do
+                   plugins/agent-canvas-me/.mcp.json plugins/agent-canvas-me/.codex-mcp.json \
+                   plugins/agent-canvas-me-personas/.claude-plugin/plugin.json plugins/agent-canvas-me-personas/.codex-plugin/plugin.json; do
             node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || { echo "bad JSON: $f"; exit 1; }
           done
       - run: npm test

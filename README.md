@@ -26,6 +26,7 @@ Click a clip for the full video. Recorded on a test copy of Me with simulated pa
 | Folder | What it is |
 | --- | --- |
 | [`plugins/agent-canvas-me`](plugins/agent-canvas-me) | Plugin for Claude, Claude Code and Codex: find a job, find gigs, open and run a small shop, or hire someone, from the chat. Everything is a draft until the person says yes. |
+| [`plugins/agent-canvas-me-personas`](plugins/agent-canvas-me-personas) | A separate plugin with ten personas that lead you week by week (fitness, study, languages, interviews, social posts, trips and more). Text only: no scripts, no connector, nothing stored by Me. |
 | [`me-mcp`](me-mcp) | `server.json` for the buyer MCP server `https://canvas.playrill.app/me/mcp`, published to the [official MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.tianyurx/agent-canvas-me`. |
 | [`.github/workflows/publish-me-mcp.yml`](.github/workflows/publish-me-mcp.yml) | Publishes `me-mcp/server.json` to the MCP Registry with GitHub OIDC, no secrets. |
 
@@ -93,6 +94,7 @@ Licensed under [Apache-2.0](LICENSE).
 | 目录 | 内容 |
 | --- | --- |
 | [`plugins/agent-canvas-me`](plugins/agent-canvas-me) | Claude、Claude Code 和 Codex 插件：在对话里找工作、接活、开小店并经营，或雇人做事。你确认之前都只是草稿。 |
+| [`plugins/agent-canvas-me-personas`](plugins/agent-canvas-me-personas) | 单独的插件：十个角色每周带着你往前走（健身、学习、口语、面试、社媒、旅行等）。只有文字，没有脚本和连接器，Me 不保存任何内容。 |
 | [`me-mcp`](me-mcp) | 买家 MCP 服务 `https://canvas.playrill.app/me/mcp` 的 `server.json`，以 `io.github.tianyurx/agent-canvas-me` 登记在[官方 MCP 注册表](https://registry.modelcontextprotocol.io)。 |
 | [`.github/workflows/publish-me-mcp.yml`](.github/workflows/publish-me-mcp.yml) | 用 GitHub OIDC 把 `me-mcp/server.json` 发布到 MCP 注册表，不需要密钥。 |
 
