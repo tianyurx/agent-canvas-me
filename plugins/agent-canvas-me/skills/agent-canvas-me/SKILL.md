@@ -1,7 +1,7 @@
 ---
 name: agent-canvas-me
 description: >-
-  Help someone earn from what they are good at, or get work done, with Agent Canvas Me. Use when they want to: (1) find a job: direction, openings, CV, cover letter, practice interview, tracking applications; (2) find gigs or customers, or ask what paid work they could do; (3) open or run their own small shop: draft the page, services and prices, answer inquiries, quote, deliver paid orders, or write Upwork and Fiverr proposals; (4) hire someone or order a fixed-price service. Also use when they mention Agent Canvas Me at all (open, connect, check messages or orders, update the page) or paste an instruction from the Me studio with a pairing code. Everything is a draft the person checks: nothing is published, sent, applied for, ordered or paid without their yes. Works in chat on phone, web and desktop; saving to the computer needs an app that runs commands, such as Codex or Claude Code.
+  Help someone earn from what they are good at, or get work done, with Agent Canvas Me. Use when they want to: (1) find a job: direction, openings, CV, cover letter, practice interview, tracking applications; (2) find gigs or customers, or ask what paid work they could do; (3) open or run their own small shop: draft the page, services and prices, answer inquiries, quote, deliver paid orders, turn how they work into a bot for their orders, or write Upwork and Fiverr proposals; (4) hire someone or order a fixed-price service. Also use when they mention Agent Canvas Me at all (open, connect, check messages or orders, update the page) or paste an instruction from the Me studio with a pairing code. Everything is a draft the person checks: nothing is published, sent, applied for, ordered or paid without their yes. Works in chat on phone, web and desktop; saving to the computer needs an app that runs commands, such as Codex or Claude Code.
 ---
 
 # Agent Canvas Me · start from this chat
@@ -35,6 +35,7 @@ To keep loading fast, the detailed steps live in `references/` next to this file
 - `references/customers.md`: choose what to sell, check that people pay for it, find customers, follow up, weekly search, and "what work can I do?" (9a to 9g). Read it when they ask what work they could do, don't know what to sell, right after publishing, or when they ask for customers or orders.
 - `references/jobs.md`: finding a job as an employee: direction, openings, CV and letter, practice interview, keeping track (9h), weekly search and reminders (9i), employer replies (9j), pay and visa sponsorship (9k). Read it when they ask for a job, a CV, a cover letter or interview practice.
 - `references/clients.md`: write in the creator's own voice (10a), check a contract or job offer before they sign (10b), past customers who went quiet (10c), a short review after each finished job (10d). Read 10a before drafting outreach or a proposal.
+- `references/bot.md`: turn how they work into a tested bot you follow on their orders (11). Read it when they ask for a bot, or after they accept the offer in step 4.
 - `references/hire.md`: find, compare and order a fixed-price service for someone who wants work done.
 - `references/chat-app.md`: phone, web and desktop chats that can't run commands, and what differs per app.
 - `references/fallback.md`: working without the connection, with a pairing code (8).
@@ -132,6 +133,8 @@ It prints the public link. Publishing again keeps the same link. `withdraw` (sam
 Right after it is published, tell the creator two things in their language, in one short message: "From now on you can run your shop just by chatting with me: I'll tell you about new orders, draft your replies to buyers, help you do the work and submit the delivery. You only tap to confirm each step." and, unless `status` says payouts are ready, "One step left: connect payouts with Stripe once (a few minutes) so buyers can pay you: https://canvas.playrill.app/me/orders/#setup . Until then buyers can still send order requests; you accept each one and connect payouts in one tap."
 
 End that message with your next step: "Next I'll look on the public web for up to 3 people or companies asking for this kind of work right now." Do it in your next message unless they say no, following 9c in `references/customers.md`: only real buyers, each with a link and date, drafts only, and the creator sends every message themselves.
+
+Once, when nothing else waits on them, offer: "I can turn how you do this work into a bot I follow on your orders. You try it first, and you still check every delivery." After a yes, follow `references/bot.md`.
 
 ## 4e. History, and being found by AI assistants
 

@@ -41,10 +41,10 @@ h3{font-size:10.5pt;margin:8pt 0 0;break-after:avoid}p{margin:3pt 0}ul{margin:3p
 // titles and contacts must all be in that text (or, for a letter, in the posting). Wording still needs a person's eye.
 const WORDS = {one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12}
 const plain = (v) => String(v ?? '').normalize('NFKC').toLowerCase()
-const squash = (v) => plain(v).replace(/https?:\/\/(www\.)?/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+export const squash = (v) => plain(v).replace(/https?:\/\/(www\.)?/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 const tight = (v) => squash(v).replace(/ /g, '')
-const numbers = (v) => (plain(v).match(/\d+(?:[.,]\d+)*/g) || []).map((n) => n.replace(/,(?=\d{3}(?!\d))/g, ''))
-const has = (text, part) => /[^\x00-\x7f]/.test(part) ? tight(text).includes(tight(part)) : ` ${squash(text)} `.includes(` ${squash(part)} `)
+export const numbers = (v) => (plain(v).match(/\d+(?:[.,]\d+)*/g) || []).map((n) => n.replace(/,(?=\d{3}(?!\d))/g, ''))
+export const has = (text, part) => /[^\x00-\x7f]/.test(part) ? tight(text).includes(tight(part)) : ` ${squash(text)} `.includes(` ${squash(part)} `)
 
 export function unconfirmed(d, background, posting = '') {
   const missing = []

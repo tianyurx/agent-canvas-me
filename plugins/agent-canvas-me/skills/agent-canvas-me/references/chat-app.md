@@ -32,6 +32,8 @@ Without `post-check.mjs`, check a post by reading it yourself, under the same ac
 3. They open it in Safari or Chrome, check the page and sign in once to publish. Nothing is published before that. Keep the link under about 2,000 characters by shortening the scopes (Chinese text grows when encoded); if it still doesn't fit, give them the JSON to paste under "Draft with Codex or Claude" on My page.
 4. After publishing, tell them the two things in step 4 of SKILL.md. For messages and orders: if the "Agent Canvas Me (creator)" connector is connected here, call `check_pending` and draft the answers in this chat; otherwise ask them to paste the message. They send from https://canvas.playrill.app/me/inbox/ or https://canvas.playrill.app/me/orders/.
 
+- **Bot from how they work (11 in `bot.md`):** the same steps, with this chat and what they paste as the only material. Without the commands, check by hand that every line has an exact quote and that no names, contacts, money or health details are in it. Give the finished bot as one block to copy. Call it tested only after they chose it over the other delivery.
+
 ## Hire (`hire.md`)
 
 Works in every app: with the Agent Canvas Me connector, or with plain links.
